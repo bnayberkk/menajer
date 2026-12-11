@@ -102,3 +102,9 @@
 /* maç: momentum ve yön okları */
 #v2mom{margin:3px 0 2px;padding:2px 4px;background:#0B0D11b3;border:1px solid #ffffff14;border-radius:8px;width:max-content}#v2mom svg{display:block}
 .v2dir{opacity:0;transition:opacity .2s}
+
+/* ayarlar: sabit boyutlu, sıkışık satırlar */
+#pfov>.c{max-height:min(372px,92%)!important;overflow:auto!important;font-size:12.5px!important;width:min(560px,94%)!important}
+#pfov .rr.v2st{min-height:34px;padding:3px 0}
+.v2stp{display:flex;align-items:center;gap:6px;flex:none}.v2stp .ch{min-height:28px!important;height:28px;padding:0 10px!important;font-size:12px!important;border-radius:9px!important}.v2stp b{min-width:72px;text-align:center;font-size:12.5px}
+.v2stp .ch:disabled{opacity:.35}
