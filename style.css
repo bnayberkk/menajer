@@ -1,6 +1,6 @@
 
-#w{position:relative;width:100%;overflow:hidden;border-radius:16px;background:#0B1020}
-#app{position:absolute;left:0;top:0;width:844px;height:390px;transform-origin:0 0;background:linear-gradient(180deg,#0B1020,#0E1530);color:#EAF0FF;font-size:12.5px;line-height:1.35;overflow:hidden}
+#w{position:fixed;inset:0;overflow:hidden;background:#000}
+#app{position:absolute;left:50%;top:50%;width:844px;height:390px;transform-origin:0 0;background:linear-gradient(180deg,#0B1020,#0E1530);color:#EAF0FF;font-size:12.5px;line-height:1.35;overflow:hidden}
 .sc{position:absolute;inset:0;display:none;flex-direction:column;padding:10px 16px;box-sizing:border-box}
 .sc.on{display:flex}
 #hub{flex-direction:row}

@@ -1,8 +1,8 @@
 
 var AC='#5B8DEF',SF='#141B2E',BRD='#27324F',MU='#8FA0C2',RED='#FF6B6B',GRN='#3DDC97';
 var WRAP=document.getElementById('w'),APP=document.getElementById('app');
-function fitApp(){var s=WRAP.clientWidth/844;if(!s)return;APP.style.transform='scale('+s+')';WRAP.style.height=(390*s)+'px';}
-try{new ResizeObserver(fitApp).observe(WRAP);}catch(e){window.addEventListener('resize',fitApp);}fitApp();
+function fitApp(){var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/844,h/390);if(!s)return;APP.style.transformOrigin='0 0';APP.style.transform='translate('+(-422*s)+'px,'+(-195*s)+'px) scale('+s+')';}
+window.addEventListener('resize',fitApp);window.addEventListener('orientationchange',fitApp);fitApp();
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function pois(l){var L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random();}while(p>L);return k-1;}
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
