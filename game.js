@@ -285,10 +285,10 @@ function aheadGap(me,Q,dir){var g=9;Q.forEach(function(o){var dx=(o.x-me.x)*dir;
 function decide(){var isA=hd.a,P=isA?PA:PB,Q=isA?PB:PA,L=isA?lineA:lineB,D=isA?lineB:lineA,LS=isA?listA:listB,me=P[hd.i],dir=isA?1:-1,adv=isA?me.x:1-me.x,k=LS[hd.i].k;drib=false;if(isA)st.pa++;else st.pb++;
 if(chain.a!==isA)chain={a:isA,n:0,x:adv};chain.n++;var stuck=chain.n>=4&&adv-chain.x<0.05;if(adv-chain.x>0.1){chain.n=0;chain.x=adv;}
 var q=shotQ[0],gap=aheadGap(me,Q,dir);
-if(q&&q.a===isA){if(adv>0.7||chain.n>=4){shoot();return;}if(gap>0.13&&k>0){drib=true;return;}pass(true,true);return;}
+if(q&&q.a===isA){if(adv>0.74||(chain.n>=5&&adv>0.62)){shoot();return;}if(gap>0.13&&k>0){drib=true;return;}pass(true,true);return;}
 if(q&&q.a!==isA&&Math.random()<0.45){takeBall(!isA,false);return;}
 var j=near(Q,me.x,me.y,true),dq=Math.hypot((Q[j].x-me.x)*1.6,Q[j].y-me.y);
-if(dq<0.17){var po=isA?RT.po:1-RT.po,pr=(isA?OPP:tac).pr,pT=clp(0.15*(1+(D[j].tck-L[hd.i].car)/50)*(1+0.4*pr/100)*(1+(0.5-po)),0.02,0.6);if(Math.random()<pT){takeBall(!isA,true,j);return;}}
+if(dq<0.1){var po=isA?RT.po:1-RT.po,pr=(isA?OPP:tac).pr,pT=clp(0.15*(1.15-dq*6.5)*(1+(D[j].tck-L[hd.i].car)/50)*(1+0.4*pr/100)*(1+(0.5-po)),0.02,0.6);if(Math.random()<pT){takeBall(!isA,true,j);return;}}
 if(stuck&&adv>0.62&&!shotQ.length&&Math.random()<0.7){shotQ.push({a:isA,out:Math.random()<0.3?'save':'off'});shoot();chain.n=0;chain.x=adv;return;}
 if(stuck&&adv<=0.62&&gap>0.07){drib=true;chain.n=0;chain.x=adv;return;}
 if(k>0){var cf=[0,0.55,0.85,1][k],pc=gap>0.16?(0.45+0.4*(L[hd.i].car-55)/45)*cf:0.08;if(adv>0.8)pc*=0.5;if(stuck&&gap>0.1)pc=0.95;if(Math.random()<clp(pc,0,0.95)){drib=true;return;}}
@@ -468,7 +468,7 @@ document.getElementById('simq').onclick=function(e){if(e.target.closest('#simy')
 document.getElementById('sim').onclick=simOpen;
 function stepWd(w,role,now,dt,k){if(now>w.t){var rx=(0.03+0.014*role)*k,ry=0.075*k;w.tx=(Math.random()-0.5)*2*rx;w.ty=(Math.random()-0.5)*2*ry;w.t=now+1800+Math.random()*2600;}var f=Math.min(1,dt*0.0009);w.x+=(w.tx-w.x)*f;w.y+=(w.ty-w.y)*f;}
 function mvP(p,t,k,spdv,dt,sp,bo){var dx=t.x-p.x,dy=t.y-p.y,d=Math.hypot(dx*1.6,dy);if(d<1e-5)return;var cap=0.00026*(0.8+0.4*spdv/100)*dt*Math.max(1,Math.sqrt(sp))*(bo||1),s2=Math.min(d*k,cap),f=s2/d;p.x+=dx*f;p.y+=dy*f;}
-var cer={on:false,t:0};
+var cer={on:false,t:0},ko=0;
 function frame(t){var dt=Math.min(50,t-last||16);last=t;
 if(!document.getElementById('mv').classList.contains('on')){requestAnimationFrame(frame);return;}
 var now=performance.now();
@@ -478,7 +478,8 @@ if(!rep2){var k=1-Math.exp(-dt*0.006*Math.max(1,sp)),kb=1-Math.exp(-dt*0.0022),k
 var i;for(i=0;i<11;i++){var carA=moving&&drib&&hd&&hd.a&&hd.i===i,carB=moving&&drib&&hd&&!hd.a&&hd.i===i;if(carA)offA[i]=Math.min(0.4,offA[i]+0.00007*sd);else offA[i]*=Math.exp(-dt/1100);if(carB)offB[i]=Math.min(0.4,offB[i]+0.00007*sd);else offB[i]*=Math.exp(-dt/1100);stepWd(wdA[i],listA[i].role,now,dt,i===0?0.3:1);stepWd(wdB[i],listB[i].role,now,dt,i===0?0.3:1);}
 var ta=shape(listA,tac,true),tb=shape(listB,OPP,false);
 for(i=0;i<11;i++){ta[i].x+=offA[i]+wdA[i].x;ta[i].y+=wdA[i].y;tb[i].x+=-offB[i]+wdB[i].x;tb[i].y+=wdB[i].y;}
-if(cer.on&&st.run&&!rep2){cer.t+=dt;if(cer.t<3000){ta.forEach(function(p,i){p.x=0.27+i*0.028;p.y=0.96;});tb.forEach(function(p,i){p.x=0.59+i*0.028;p.y=0.96;});}else if(cer.t<3900){ta.forEach(function(p,i){p.x=0.27+i*0.028;p.y=0.96;});tb.forEach(function(p,i){p.x=0.59+i*0.028;p.y=0.96;});}else if(cer.t>6300){cer.on=false;sfx('whistle');}}
+if(cer.on&&st.run&&!rep2){cer.t+=dt;if(cer.t<3000){ta.forEach(function(p,i){p.x=0.27+i*0.028;p.y=0.96;});tb.forEach(function(p,i){p.x=0.59+i*0.028;p.y=0.96;});}else if(cer.t<3900){ta.forEach(function(p,i){p.x=0.27+i*0.028;p.y=0.96;});tb.forEach(function(p,i){p.x=0.59+i*0.028;p.y=0.96;});}else if(cer.t>6300){cer.on=false;ko=2500;sfx('whistle');}}
+if(moving&&ko>0)ko-=dt;if((cer.on&&cer.t>=3900)||ko>0){ta.forEach(function(p){p.x=Math.min(p.x,0.49);});tb.forEach(function(p){p.x=Math.max(p.x,0.51);});}
 var aa=ta.map(cp),ab=tb.map(cp);
 if(hd&&moving){var dir=hd.a?1:-1,own=hd.a?ta:tb,anc=hd.a?aa:ab,opp=hd.a?tb:ta,ancO=hd.a?ab:aa,LSo=hd.a?listA:listB,LSp=hd.a?listB:listA,oP=hd.a?PB:PA,cs=own[hd.i];
 var advC=hd.a?cs.x:1-cs.x,lane=drib&&advC>0.7?0.5+(cs.y-0.5)*0.4:cs.y;
