@@ -76,3 +76,29 @@
 #hub.v2 #hb>div>div[style*="font-size:18px"]{font-weight:800!important;letter-spacing:.2px}
 #hub.v2 .m{color:var(--v2mu)}
 #hub.v2 input[type=range]{height:28px}
+/* ana sayfa kartları: üç sütun */
+.v2ex{column-count:auto!important}.v2ex>div{display:block!important;column-count:3;column-gap:9px}.v2ex>div>.c{display:inline-block!important;width:100%!important;break-inside:avoid;margin:0 0 9px!important;box-sizing:border-box}
+/* kadro kartları */
+.v2sqh{display:flex;align-items:center;gap:10px;margin:2px 0 8px;flex-wrap:wrap}.v2sqk{display:flex;gap:6px;flex:1}.v2sqk>div{background:linear-gradient(180deg,var(--v2s2),var(--v2s1));border:1px solid var(--v2ln);border-radius:11px;padding:4px 10px;display:flex;flex-direction:column;min-width:64px}.v2sqk span{font-size:9.5px;color:var(--v2mu)}.v2sqk b{font-size:15px;font-weight:800}
+.v2seg{margin:0!important;background:#ffffff08;border-radius:12px;padding:3px;gap:3px!important}.v2seg .ch{min-height:28px!important;border:0!important;background:transparent!important;box-shadow:none!important}.v2seg .ch.sel{background:linear-gradient(180deg,var(--v2ac2),var(--v2ac))!important;color:#111!important}
+.v2gh{display:flex;align-items:baseline;gap:8px;margin:10px 2px 6px}.v2gh b{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--v2ac2)}.v2gh span{font-size:10.5px;color:var(--v2mu)}
+.v2grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px}
+.v2pc{position:relative;cursor:pointer;background:linear-gradient(180deg,#1C2029,#14171D);border:1px solid #ffffff17;border-radius:14px;padding:9px 10px 11px;overflow:hidden;transition:transform .08s,border-color .15s}.v2pc:active{transform:scale(.985)}.v2pc:hover{border-color:#E3B34166}.v2pc.out{opacity:.72}
+.v2pt{display:flex;align-items:center;gap:8px}.v2no{width:26px;height:26px;border-radius:8px;background:#ffffff10;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--v2ac2);flex:none}
+.v2pnm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.v2pnm b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v2pnm span{font-size:10px;color:var(--v2mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2ring{--v:50;--c:#E3B341;width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#ffffff14 0)}.v2ring b{width:28px;height:28px;border-radius:50%;background:#15181E;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900}
+.v2sbs{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:8px}.v2sb{display:grid;grid-template-columns:38px 1fr 20px;align-items:center;gap:5px;font-size:9.5px;color:var(--v2mu)}.v2sb i{height:4px;border-radius:2px;background:#ffffff12;overflow:hidden}.v2sb i b{display:block;height:100%;background:#8B93A1;border-radius:2px}.v2sb.hi i b{background:linear-gradient(90deg,var(--v2ac),var(--v2ac2))}.v2sb em{font-style:normal;font-weight:800;color:var(--v2tx);font-size:10.5px;text-align:right}
+.v2cs{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}.v2c{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;letter-spacing:.3px}.v2c.ok{background:#3FB97A22;color:#6FE0A5}.v2c.bad{background:#E5484D22;color:#FF8A8D}.v2c.mid{background:#E3B34122;color:#F5D27A}
+.v2en{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff0d}.v2en i{display:block;height:100%}
+/* transfer pazarı: satır yerine kart */
+#hub.v2 .mk.m{display:none!important}
+#hub.v2 .mk{display:grid!important;grid-template-columns:44px minmax(0,1fr) 54px auto!important;grid-template-areas:"pos nm pw act" "pos ag pr act";gap:1px 10px!important;align-items:center;padding:8px 10px!important;margin:0 0 6px!important;border-radius:13px;background:linear-gradient(180deg,#1C2029,#14171D);border:1px solid #ffffff14!important;font-size:12.5px}
+#hub.v2 .mk>:nth-child(1){grid-area:pos;width:38px;height:38px;border-radius:10px;background:#ffffff0d;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:var(--v2ac2)!important}
+#hub.v2 .mk>:nth-child(2){grid-area:nm;font-weight:700;font-size:13px;min-width:0}
+#hub.v2 .mk>:nth-child(3){grid-area:pw;font-size:18px!important;font-weight:900!important;text-align:center;color:var(--v2ac2)}
+#hub.v2 .mk>:nth-child(4){grid-area:ag;font-size:10.5px;color:var(--v2mu)}#hub.v2 .mk>:nth-child(4):after{content:" yaş"}
+#hub.v2 .mk>:nth-child(5){grid-area:pr;font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap}
+#hub.v2 .mk>:nth-child(6){grid-area:act;display:flex;gap:5px;flex-wrap:nowrap;align-items:center}#hub.v2 .mk>:nth-child(6) button{min-height:32px;padding:0 11px;border-radius:10px}
+/* maç: momentum ve yön okları */
+#v2mom{margin:3px 0 2px;padding:2px 4px;background:#0B0D11b3;border:1px solid #ffffff14;border-radius:8px;width:max-content}#v2mom svg{display:block}
+.v2dir{opacity:0;transition:opacity .2s}
