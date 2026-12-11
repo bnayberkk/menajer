@@ -380,7 +380,7 @@ g+=stp;
 var cp=[];for(var s3=0;s3<RDS[6].L;s3+=2){var d6=RDS[6];cp.push(pp2(posR(s3,{hx:d6.hx,hy:d6.hy,R:d6.R,cx:d6.cx,cy:d6.cy,A:d6.A,l:d6.l+6})));}
 g+='<polyline points="'+cp.join(' ')+' '+cp[0]+'" fill="none" stroke="#131A31" stroke-width="5" stroke-linejoin="round"/>';
 for(var kv=-3;kv<=3;kv+=2){var pv=SCR(kv*14,-RDS[3].hy,RDS[3].l);g+='<rect x="'+(pv[0]-6).toFixed(1)+'" y="'+(pv[1]-8).toFixed(1)+'" width="12" height="9" rx="1" fill="#04070D"/><rect x="'+(pv[0]-3).toFixed(1)+'" y="'+(pv[1]-7).toFixed(1)+'" width="6" height="1.5" fill="'+GRN+'"/>';}
-var rowsS=[];for(var i=NR-1;i>=0;i--)rowsS.push(ring(i));
+var rowsS=[];for(var i=NR-1;i>=0;i--)rowsS.push((typeof crowdCached==='function'&&crowdCached())?'':ring(i));
 rowsS.forEach(function(s,i){g+='<g id="cr'+i+'">'+s+'</g>';});g+='<g id="cga">'+away+'</g>';
 var rd1=mkRD(NR+0.5),rd2=mkRD(NR+2.2),pa1=[],pa2=[];for(var s5=0;s5<rd1.L;s5+=1.6){pa1.push(pp2(posR(s5,rd1)));}for(var s6=0;s6<rd2.L;s6+=1.6){pa2.push(pp2(posR(s6,rd2)));}
 g+='<polyline points="'+pa2.join(' ')+' '+pa2[0]+'" fill="none" stroke="#070B16" stroke-width="9" stroke-linejoin="round"/><polyline points="'+pa1.join(' ')+' '+pa1[0]+'" fill="none" stroke="#1A2244" stroke-width="3.2" stroke-linejoin="round"/><polyline points="'+pa1.join(' ')+' '+pa1[0]+'" fill="none" stroke="#3A4A82" stroke-width="0.8" stroke-linejoin="round" transform="translate(0 -1.6)"/>';
