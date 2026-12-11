@@ -226,3 +226,11 @@ html,body,#w{background:radial-gradient(circle at 100% 0%,#2a2414,transparent 55
 html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#w{touch-action:manipulation}
 @media (pointer:coarse){#tbar{bottom:10px!important}#tbar button{min-height:34px}}
 #spov>svg{width:100%!important;height:100%!important}#mv{background:#0A0C12}
+/* performans: hava efektleri GPU üzerinde kaydırılır, karışım modu yok */
+#wx{overflow:hidden;contain:strict}
+#wx.night:before{mix-blend-mode:normal!important;opacity:.7}
+#wx.rain:after{inset:-180px -120px 0 -120px!important;background-size:140px 140px,70px 70px!important;background-position:0 0,35px 35px!important;animation:rn2 .5s linear infinite!important;will-change:transform;transform-origin:50% 50%}
+@keyframes rn2{from{transform:rotate(12deg) translate3d(0,0,0)}to{transform:rotate(12deg) translate3d(0,140px,0)}}
+#wx.snow:after{inset:-120px -60px 0 -60px!important;background-size:44px 44px,88px 88px!important;animation:sn2 3.2s linear infinite!important;will-change:transform}
+@keyframes sn2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-11px,88px,0)}}
+#pv{will-change:transform}
