@@ -153,6 +153,11 @@ function recover(){sqOf(S.my).forEach(function(p){p.en=Math.min(100,p.en+7+(S.tr
 function pills(){return '<div style="display:flex;gap:3px;margin:6px 0 8px">'+DN.map(function(d,i){return '<div style="flex:1;text-align:center;padding:6px 0;border-radius:8px;font-size:11px;background:'+(i===S.day?'linear-gradient(135deg,#5B8DEF,#8B7CF6)':SF)+';color:'+(i===S.day?'#fff':MU)+'">'+d+'</div>';}).join('')+'</div>';}
 function meters(){var en=Math.round(av(sqOf(S.my).map(function(p){return p.en;})));function m(l,v){return '<div><div class="row m"><span>'+l+'</span><span>'+v+'</span></div><div class="bar"><b style="width:'+v+'%"></b></div></div>';}return '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 2px">'+m('Moral',S.morale)+m('Yönetim',S.board)+m('Enerji',en)+'</div>';}
 function headC(){return '<div class="row"><div><div class="m">Sezon '+S.season+' · '+LGN[S.myLg]+' · '+S.my.n+'</div><div style="font-size:20px;font-weight:500">Hafta '+Math.min(S.wk,34)+'</div></div><div style="text-align:right"><div class="m">Puan</div><div style="font-size:20px;font-weight:500">'+S.my.pts+'</div></div></div>'+meters();}
+function pressFull(info){var q=S.q,lab=(S.phase==='press'?'Maç öncesi':'Maç sonu')+' · '+q.rep.name+' ('+q.rep.outlet+')',top,bot='';
+if(!S.ans){top='<div class="m">'+lab+'</div><div class="pqt">'+q.q+'</div>';bot=q.a.map(function(a,i){return '<button data-act="ans" data-i="'+i+'">'+a[0]+'</button>';}).join('')+'<button data-act="asst" class="ch">Toplantıya asistan gönder</button>';}
+else if(S.ans.asst){top='<div class="m">'+lab+'</div><div class="pqt">Asistanını gönderdin. Yorumu bir sonraki gün duyulacak.</div>';bot='<button data-act="cont" class="l" style="grid-column:1/3">Devam</button>';}
+else{var a=q.a[S.ans.i];top='<div class="m">Cevabın</div><div class="pqt">'+a[0]+'</div><div class="m">Moral '+(a[1]>=0?'+':'')+a[1]+' · Yönetim güveni '+(a[2]>=0?'+':'')+a[2]+'</div>';bot='<button data-act="cont" class="l" style="grid-column:1/3">Devam</button>';}
+return '<div class="pf"><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" role="img"><title>Basın odası</title>'+room(q.rep)+'</svg><div class="pst">Hafta '+Math.min(S.wk,34)+' · Moral '+S.morale+' · Yönetim '+S.board+(info?' · '+info:'')+'</div><div class="pq">'+top+'</div><div class="pa">'+bot+'</div></div>';}
 function roomCard(){return '<div class="c" style="padding:0;overflow:hidden;height:100%"><svg viewBox="0 0 360 190" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img"><title>Basın odası</title>'+room(S.q.rep)+'</svg></div>';}
 function qbody(){var q=S.q,h='<div class="c" style="margin:8px 0"><div class="m" style="margin-bottom:3px">'+(S.phase==='press'?'Maç öncesi basın toplantısı':'Maç sonu basın toplantısı')+' · '+q.rep.name+' ('+q.rep.outlet+')</div><div style="font-size:14px;font-weight:500">'+q.q+'</div></div>';
 if(!S.ans){h+='<div style="display:flex;flex-direction:column;gap:6px">'+q.a.map(function(a,i){return '<button class="g" data-act="ans" data-i="'+i+'">'+a[0]+'</button>';}).join('')+'<button class="ch" data-act="asst" style="text-align:center">Toplantıya asistan gönder</button></div>';}
@@ -179,8 +184,8 @@ var all=[];S.L[S.myLg].forEach(function(t){if(t.sq)t.sq.forEach(function(p){if(p
 cards.push('<div class="c"><div style="font-weight:500;margin-bottom:2px">Gol krallığı</div>'+(all.length?all.slice(0,5).map(function(x,i){return '<div class="rr"><span>'+(i+1)+'. '+x.p.n+' <span class="m">'+x.t.n+'</span></span><b style="font-weight:500">'+x.p.gl+'</b></div>';}).join(''):'<div class="m">Henüz gol atan yok.</div>')+'</div>');
 return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start">'+cards.join('')+'</div>';}
 function cal(){if(S.phase==='end')return endView();if(S.phase==='kit')return kitView();
-if(S.phase==='press')return '<div class="two"><div class="a" style="width:360px;flex:none;overflow:hidden">'+roomCard()+'</div><div class="b">'+headC()+qbody()+'</div></div>';
-if(S.phase==='post'){var L=S.last,r=L.gs>L.gc?'Galibiyet':L.gs<L.gc?'Mağlubiyet':'Beraberlik';return '<div class="two"><div class="a" style="width:360px;flex:none;overflow:hidden">'+roomCard()+'</div><div class="b">'+headC()+'<div class="c" style="margin:8px 0;text-align:center"><div class="m">Maç sonucu · '+r+'</div><div style="font-size:18px;font-weight:500;margin-top:2px">'+(L.home?S.my.n+' '+L.gs+' - '+L.gc+' '+L.opp.n:L.opp.n+' '+L.gc+' - '+L.gs+' '+S.my.n)+'</div></div>'+qbody()+'</div></div>';}
+if(S.phase==='press')return pressFull('');
+if(S.phase==='post'){var L=S.last,r=L.gs>L.gc?'Galibiyet':L.gs<L.gc?'Mağlubiyet':'Beraberlik';return pressFull(r+' · '+(L.home?S.my.n+' '+L.gs+'-'+L.gc+' '+L.opp.n:L.opp.n+' '+L.gc+'-'+L.gs+' '+S.my.n));}
 var left=headC()+pills()+'<div class="c">'+ACT[S.day]+'</div>'+(S.note?'<div class="c" style="margin-top:6px;border-left:3px solid '+AC+'">'+S.note+'</div>':'');
 if(S.phase==='matchday')left+=oppCard()+'<button class="l full" data-act="play">Formaları seç ve maça gir</button>';else left+='<button class="l full" data-act="skip" style="margin-top:10px">Maç gününe atla</button>';
 return '<div class="two"><div class="a" style="width:300px;flex:none">'+left+'</div><div class="b">'+extras()+'</div></div>';}
@@ -277,7 +282,7 @@ function aheadGap(me,Q,dir){var g=9;Q.forEach(function(o){var dx=(o.x-me.x)*dir;
 function decide(){var isA=hd.a,P=isA?PA:PB,Q=isA?PB:PA,L=isA?lineA:lineB,D=isA?lineB:lineA,LS=isA?listA:listB,me=P[hd.i],dir=isA?1:-1,adv=isA?me.x:1-me.x,k=LS[hd.i].k;drib=false;if(isA)st.pa++;else st.pb++;
 if(chain.a!==isA)chain={a:isA,n:0,x:adv};chain.n++;var stuck=chain.n>=4&&adv-chain.x<0.05;if(adv-chain.x>0.1){chain.n=0;chain.x=adv;}
 var q=shotQ[0],gap=aheadGap(me,Q,dir);
-if(q&&q.a===isA){if(adv>0.78){shoot();return;}if(gap>0.13&&k>0){drib=true;return;}pass(true,true);return;}
+if(q&&q.a===isA){if(adv>0.7||chain.n>=4){shoot();return;}if(gap>0.13&&k>0){drib=true;return;}pass(true,true);return;}
 if(q&&q.a!==isA&&Math.random()<0.45){takeBall(!isA,false);return;}
 var j=near(Q,me.x,me.y,true),dq=Math.hypot((Q[j].x-me.x)*1.6,Q[j].y-me.y);
 if(dq<0.17){var po=isA?RT.po:1-RT.po,pr=(isA?OPP:tac).pr,pT=clp(0.15*(1+(D[j].tck-L[hd.i].car)/50)*(1+0.4*pr/100)*(1+(0.5-po)),0.02,0.6);if(Math.random()<pT){takeBall(!isA,true,j);return;}}
