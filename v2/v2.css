@@ -2,7 +2,7 @@
 #app{--v2bg:#0B0D11;--v2s1:#14171D;--v2s2:#1A1E26;--v2ln:#ffffff14;--v2tx:#EEF1F5;--v2mu:#8B93A1;--v2ac:#E3B341;--v2ac2:#F5D27A;--v2ok:#3FB97A;--v2bad:#E5484D;--v2r:14px}
 
 /* kabuk: sol ray + üst çubuk + içerik + haber bandı */
-#hub.v2{display:grid!important;grid-template-columns:68px 1fr;grid-template-rows:44px 1fr auto;padding:0!important;gap:0;background:radial-gradient(circle at 100% 0%,#E3B3411a,transparent 45%),var(--v2bg)}
+#hub.v2:not(.on){display:none!important}#hub.v2.on{display:grid!important;}#hub.v2{grid-template-columns:68px 1fr;grid-template-rows:44px 1fr auto;padding:0!important;gap:0;background:radial-gradient(circle at 100% 0%,#E3B3411a,transparent 45%),var(--v2bg)}
 #hub.v2>#nav{grid-column:1;grid-row:1/4;display:flex!important;flex-direction:column;align-items:stretch;gap:2px;padding:8px 6px!important;margin:0!important;height:auto!important;background:linear-gradient(180deg,#12151B,#0D0F13);border-right:1px solid var(--v2ln);overflow:hidden}
 #hub.v2>#nav #tlogo{display:flex;justify-content:center;margin:0 0 6px!important}
 #hub.v2>#nav>button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:39px!important;min-height:0;padding:0!important;margin:0!important;border-radius:11px!important;font-size:8.5px!important;font-weight:600;letter-spacing:.2px;color:var(--v2mu)!important;background:transparent!important;border:0!important;box-shadow:none!important;white-space:nowrap}
