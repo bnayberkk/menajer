@@ -229,7 +229,7 @@ document.querySelectorAll('[data-nav]').forEach(function(b){b.onclick=function()
 function show(id){document.querySelectorAll('.sc').forEach(function(e){e.classList.toggle('on',e.id===id);});}
 /* ---- canlı maç motoru ---- */
 var FMc={'4-3-3':[1.04,0.99,0.98],'4-4-2':[1,1,1],'3-5-2':[0.98,1.04,0.97]},CN={'4-3-3':[4,3,3],'4-4-2':[4,4,2],'3-5-2':[3,5,2]},SPD=[0.5,1,2,4],SL=['0,5x','1x','2x','4x'],CNM=['Yan','Yüksek','Kuş bakışı'];
-var ROWX=[0.05,0.15,0.25,0.36,0.47,0.58,0.68,0.78],COLY=[0.1,0.3,0.5,0.7,0.9],RLN=['Defansif','Destek','Hücum'],RLC=[AC,'#C9782E',RED];
+var ROWX=[0.05,0.15,0.25,0.36,0.47,0.58,0.68,0.78],COLY=[0.1,0.35,0.5,0.65,0.9],RLN=['Defansif','Destek','Hücum'],RLC=[AC,'#C9782E',RED];
 var ROFF=[[-0.03,-0.02],[0,0.05],[0.04,0.13]],LF=[0,0.7,1,0.9];
 var tac={fm:'4-3-3',t:50,p:50,h:50,w:50,pr:50,z:[1,1,1]},OPP={fm:'4-4-2',t:50,p:50,h:50,w:50,pr:50};
 var st,tA,tB,sqA,sqB,lineA,lineB,listA,listB,PA,PB,ball={x:0.5,y:0.5},RF={x:0.5,y:0.3},AR=[{x:0.3},{x:0.7}],hd=null,mode='hold',ph=0,wt=0,fl=null,shotQ=[],goalT=0,RT={po:0.5,xa:1,xb:1},last=0,acc=0,selOut=-1,selIn=-1,spi=1,tab=0,wasRun=true,wasRun2=true,homeA=true,drib=false,gA=[],gB=[],HRA=[],HRB=[],BL=null,BS,RFe,GT,ARe=[],FLe=[],BBg,BBr,BBt,HL,VRg,TRe,RPg,FLS=[],NGE=[],CFe=[],FRe=[],bub=null,rsArm=false,ph2=0,selP=-1,dragI=-1,dragMoved=false,dragStart=null,cam=0,CRel=[],GAel=null,jump=null,vr=null,flag=null,BLD=[0,0],prevR=null,lastWhy='',TR=[],REC=[],rep2=null,pendRep=false,lastFl=0,ballLock=null,netFx=null,celeb=null,CF=[],FLR=[],fxStart=0,chain={a:null,n:0,x:0},offA=[],offB=[],wdA=[],wdB=[];
@@ -423,7 +423,7 @@ var n=['Sol kanat','Merkez','Sağ kanat'],lo=0;for(var i=1;i<3;i++)if(tB.dz[i]<t
 document.getElementById('zc').innerHTML='Seçili hücum bölgeleri: <b style="font-weight:500">'+sel+'</b><br>Rakip savunma: Sol '+Math.round(tB.dz[0])+' · Merkez '+Math.round(tB.dz[1])+' · Sağ '+Math.round(tB.dz[2])+' · zayıf bölge: <b style="font-weight:500">'+n[lo]+'</b>'+(tac.z[lo]?' (seçili, iyi)':' (seçili değil)');}
 /* ---- taktik tahtası ---- */
 var bd=document.getElementById('bd'),CW=55.2,RH=47;
-function cxy(c,r){return[12+(c+0.5)*CW,388-(r+0.5)*RH];}
+function cxy(c,r){return[12+COLY[c]*276,388-(r+0.5)*RH];}
 function prepTac(){var p=myPair(Math.min(S.wk-1,33));tA=S.my;tB=p[0]===S.my?p[1]:p[0];sqA=sqOf(tA);sqA.forEach(function(x){x.used=false;});sqB=sqOf(tB);sqB.forEach(function(x){x.used=false;});if(!S.listA)S.listA=baseList(tac.fm);listA=S.listA;lineA=assignSlots(sqA,listA);listB=baseList(OPP.fm);lineB=assignSlots(sqB,listB);selP=-1;}
 function drawBoard(){var g='<rect width="300" height="400" rx="12" fill="#12301C"/>',tc=lum(tA.k1)>150?'#0E0F12':'#FFFFFF';
 for(var r=0;r<8;r++)for(var c=0;c<5;c++)g+='<rect x="'+(12+c*CW+1).toFixed(1)+'" y="'+(388-(r+1)*RH+1)+'" width="'+(CW-2).toFixed(1)+'" height="'+(RH-2)+'" rx="5" fill="'+((r+c)%2?'#1F5A38':'#1B4D32')+'"/>';

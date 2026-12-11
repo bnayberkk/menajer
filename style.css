@@ -177,3 +177,6 @@ button{-webkit-tap-highlight-color:transparent}
 #tbar .ib{height:36px;min-width:46px;padding:3px 7px;font-size:9.5px;border-radius:11px}
 #tbar .ib i{font-size:15px}
 #gearb{height:28px;width:30px;padding:0;font-size:15px}
+#asov{display:none;position:absolute;right:10px;top:48px;z-index:14;width:300px;gap:8px;align-items:center;background:#15171Bf2;border:1px solid var(--ac);border-radius:12px;padding:8px 10px;font-size:12px;box-shadow:0 8px 24px #000a}
+#spov{display:none;position:absolute;inset:0;z-index:28;background:#0C0D10}
+.spsel{background:#1B1E24;color:#ECEEF2;border:1px solid #363A44;border-radius:7px;padding:3px 6px;font-size:11px;max-width:100%}
