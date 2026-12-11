@@ -49,3 +49,21 @@ if(inBox){
 /* bindirmede koşana boşluğa pas */
 var _decE=decide;decide=function(){var ov=E2.ovl;if(ov&&hd&&ov.a===hd.a&&hd.i!==ov.i&&!busy()&&Math.random()<0.55){var A=hd.a,P=A?PA:PB,Q=A?PB:PA,QL=A?lineB:lineA,o=P[ov.i],h=P[hd.i],dir=A?1:-1;if((o.x-h.x)*dir>0.02&&oppNear(Q,QL,o.x+dir*0.05,o.y)>0.07){var ex=clp(o.x+dir*0.06,0.03,0.97),ey=o.y,d0=Math.hypot((ex-ball.x)*1.6,ey-ball.y);(A?st.A:st.B).ps++;var offs=typeof offCheck==='function'?offCheck(A,ov.i):null;if(offs)offs.T=last;fl={sx:ball.x,sy:ball.y,ex:ex,ey:ey,t:0,dur:clp(d0/0.00066,280,900),a:A,j:ov.i,from:hd.i,kind:'pass',safe:Math.random()<0.6,thru:true,lob:false,arc:0,offs:offs};mode='fly';sfx('kick');if(!offs)ev('Bindirme: '+sn((A?lineA:lineB)[ov.i]),false);E2.ovl=null;return;}}_decE();};
 })();
+/* ===== taktiklerin sahaya etkisi ===== */
+/* tempo: karar hızı */
+function decMs(){var c=hd&&hd.a?tac:OPP,t=c&&c.t!=null?c.t:50;return 450*(1.3-0.6*t/100);}
+/* kaleci dağıtımı: 0 kısa, 1 karışık, 2 uzun (rakip: pas mesafesine göre) */
+function gkLong(isA){var m=isA?(S.gkd==null?1:S.gkd):((OPP.p||35)>62?2:(OPP.p||35)<38?0:1),p=m===0?0.1:m===2?0.88:((isA?tac.p:OPP.p)>55?0.6:0.35);return Math.random()<p;}
+var _rpE=restartPass;restartPass=function(){if(hd&&hd.i===0){var A=hd.a,lg=gkLong(A),sv=A?S.gkl:OPP.gkl;if(A)S.gkl=lg;else OPP.gkl=lg;try{var r=_rpE();if(r&&fl){fl.gkd=lg?'uzun':'kısa';}return r;}finally{if(A)S.gkl=sv;else OPP.gkl=sv;}}return _rpE();};
+var _decGK=decide;decide=function(){if(st&&st.gkk&&hd&&hd.i===0&&hd.a===st.gkk.a&&st.gkk.lng!=null&&!st.gkk._set){st.gkk._set=1;st.gkk.lng=gkLong(hd.a);}_decGK();};
+/* geriden oyun kurma: kısa paslı takım kendi yarısında topu tutunca stoperler açılır, 6 numara düşer, bekler yükselir;
+   uzun toplu takımda defans topu öne şişirir, forvet son çizgide bekler */
+var _frB=frame,_frBt=0;frame=function(t){_frB(t);var dt=Math.min(50,t-(_frBt||t));_frBt=t;if(!st||!hd||!playOn()||st.cor||st.thr||st.koW||st.inj||st.rst||st.spOn||!lineA)return;var A=hd.a,c=A?tac:OPP,P=A?PA:PB,PL=A?lineA:lineB,PS=A?listA:listB,adv=A?ball.x:1-ball.x,g=A?0:1,dirX=function(d){return A?d:1-d;},k=Math.min(1,dt*SPD[spi]/500);if(adv>0.42)return;var short=(c.p==null?50:c.p)<45&&!(A&&S.gkd===2);
+ if(short){var cbs=[],fbs=[],dm=-1,dmd=9;P.forEach(function(q,i){if(i===0||PL[i].off||(i===hd.i&&hd.i!==0))return;if(PS[i].k===1){if(Math.abs(q.y-0.5)<0.22)cbs.push(i);else fbs.push(i);}else if(PS[i].k===2){var d=Math.abs(q.y-0.5);if(d<dmd){dmd=d;dm=i;}}});cbs.sort(function(a,b){return P[a].y-P[b].y;});cbs.forEach(function(i,n){var ty=cbs.length===1?0.5:(n===0?0.27:n===cbs.length-1?0.73:0.5);P[i].x+=(dirX(0.09)-P[i].x)*k;P[i].y+=(ty-P[i].y)*k;});fbs.forEach(function(i){var s=P[i].y<0.5?0.07:0.93;P[i].x+=(dirX(0.3)-P[i].x)*k;P[i].y+=(s-P[i].y)*k;});if(dm>0&&hd.i!==dm){P[dm].x+=(dirX(0.2)-P[dm].x)*k;P[dm].y+=(0.5-P[dm].y)*k;}}
+ else if((c.p==null?50:c.p)>62){P.forEach(function(q,i){if(i===0||PL[i].off||i===hd.i)return;if(PS[i].k===3){q.x+=(dirX(0.74)-q.x)*k*0.6;}else if(PS[i].k===2){q.x+=(dirX(0.55)-q.x)*k*0.4;}});}};
+/* uzun top oynayan takımın defansı topu doğrudan forvete gönderir */
+var _decL=decide;decide=function(){if(st&&hd&&hd.i>0&&!st.cor&&!st.thr&&!st.gkk&&!st.rst){var A=hd.a,c=A?tac:OPP,LS=A?listA:listB,P=A?PA:PB,adv=A?P[hd.i].x:1-P[hd.i].x;if(LS[hd.i].k<=1&&adv<0.4&&(c.p==null?50:c.p)>62&&Math.random()<0.5){pass(true,true);if(fl&&fl.kind==='pass'){fl.safe=Math.random()<0.45;fl.lob=true;fl.arc=Math.max(fl.arc||0,6);if(Math.random()<0.25)ev('Uzun top: '+sn((A?lineA:lineB)[hd.i]),false);}return;}}_decL();};
+/* taktik ekranı: kaleci dağıtımı seçimi */
+(function(){function draw(){var el=document.getElementById('stg');if(!el)return;var v=S.gkd==null?1:S.gkd;el.innerHTML=[['Kısa pas',0],['Karışık',1],['Uzun vuruş',2]].map(function(x){return '<button class="ch'+(v===x[1]?' sel':'')+'" data-gkd="'+x[1]+'">'+x[0]+'</button>';}).join('');}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-gkd]');if(!b)return;S.gkd=+b.dataset.gkd;draw();try{ev('Taktik: kaleci '+['kısa pasla oyun kuracak','duruma göre oynayacak','uzun vuracak'][S.gkd],false);}catch(x){}});
+var _dbG=drawBoard;drawBoard=function(){_dbG();draw();};setTimeout(draw,0);})();
