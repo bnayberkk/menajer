@@ -229,7 +229,7 @@ document.querySelectorAll('[data-nav]').forEach(function(b){b.onclick=function()
 function show(id){document.querySelectorAll('.sc').forEach(function(e){e.classList.toggle('on',e.id===id);});}
 /* ---- canlı maç motoru ---- */
 var FMc={'4-3-3':[1.04,0.99,0.98],'4-4-2':[1,1,1],'3-5-2':[0.98,1.04,0.97]},CN={'4-3-3':[4,3,3],'4-4-2':[4,4,2],'3-5-2':[3,5,2]},SPD=[0.5,1,2,4],SL=['0,5x','1x','2x','4x'],CNM=['Yan','Yüksek','Kuş bakışı'];
-var ROWX=[0.05,0.14,0.24,0.34,0.44,0.54,0.64,0.74],COLY=[0.1,0.3,0.5,0.7,0.9],RLN=['Defansif','Destek','Hücum'],RLC=[AC,'#C9782E',RED];
+var ROWX=[0.05,0.15,0.25,0.36,0.47,0.58,0.68,0.78],COLY=[0.1,0.3,0.5,0.7,0.9],RLN=['Defansif','Destek','Hücum'],RLC=[AC,'#C9782E',RED];
 var ROFF=[[-0.03,-0.02],[0,0.05],[0.04,0.13]],LF=[0,0.7,1,0.9];
 var tac={fm:'4-3-3',t:50,p:50,h:50,w:50,pr:50,z:[1,1,1]},OPP={fm:'4-4-2',t:50,p:50,h:50,w:50,pr:50};
 var st,tA,tB,sqA,sqB,lineA,lineB,listA,listB,PA,PB,ball={x:0.5,y:0.5},RF={x:0.5,y:0.3},AR=[{x:0.3},{x:0.7}],hd=null,mode='hold',ph=0,wt=0,fl=null,shotQ=[],goalT=0,RT={po:0.5,xa:1,xb:1},last=0,acc=0,selOut=-1,selIn=-1,spi=1,tab=0,wasRun=true,wasRun2=true,homeA=true,drib=false,gA=[],gB=[],HRA=[],HRB=[],BL=null,BS,RFe,GT,ARe=[],FLe=[],BBg,BBr,BBt,HL,VRg,TRe,RPg,FLS=[],NGE=[],CFe=[],FRe=[],bub=null,rsArm=false,ph2=0,selP=-1,dragI=-1,dragMoved=false,dragStart=null,cam=0,CRel=[],GAel=null,jump=null,vr=null,flag=null,BLD=[0,0],prevR=null,lastWhy='',TR=[],REC=[],rep2=null,pendRep=false,lastFl=0,ballLock=null,netFx=null,celeb=null,CF=[],FLR=[],fxStart=0,chain={a:null,n:0,x:0},offA=[],offB=[],wdA=[],wdB=[];
@@ -242,7 +242,7 @@ function assignSlots(pool,list){var left=pool.filter(function(p){return !p.used&
 function cell(c,r){return{c:c,r:r,x:ROWX[r],y:COLY[c]};}
 function kOf(x,i){return i===0?0:x<0.30?1:x<0.59?2:3;}
 function colsFor(n,li){return n===1?[2]:n===2?[1,3]:n===3?(li===2?[0,2,4]:[1,2,3]):n===4?[0,1,3,4]:[0,1,2,3,4];}
-function baseList(f){var c=CN[f],o=[{k:0,role:1,oc:false,in:cell(2,0),out:cell(2,0)}],rin=[2,4,6];c.forEach(function(n,li){colsFor(n,li).forEach(function(cc){o.push({k:li+1,role:1,oc:false,in:cell(cc,rin[li]),out:null});});});o.forEach(function(s,i){deriveOut(s,i);});return o;}
+function baseList(f){var c=CN[f],o=[{k:0,role:1,oc:false,in:cell(2,0),out:cell(2,0)}],rin=[2,3,5];c.forEach(function(n,li){colsFor(n,li).forEach(function(cc){o.push({k:li+1,role:1,oc:false,in:cell(cc,rin[li]),out:null});});});o.forEach(function(s,i){deriveOut(s,i);});return o;}
 function deriveOut(s,i){if(s.oc)return;s.out=i===0?cell(2,0):cell(s.in.c,Math.max(1,s.in.r-(s.k>=2?1:0)));}
 function avgEn(l){return av(l.map(function(p){return p.en;}));}
 function strength(isA){var line=isA?lineA:lineB,lst=isA?listA:listB,c=isA?tac:OPP,f=FMc[c.fm],s=[[],[],[],[]],ra=0,rd=0;line.forEach(function(p,i){var k=lst[i].k,rl=lst[i].role-1;s[k].push(eff(p,SP[k]));if(k>0){if(rl>0){ra+=k>=2?1:0.5;rd-=0.5;}if(rl<0){rd+=k<=2?1:0.5;ra-=0.5;}}});
