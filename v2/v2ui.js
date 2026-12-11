@@ -8,7 +8,7 @@
   top.innerHTML='<div id="v2tt"><span id="v2ts"></span><b id="v2tn">Ana sayfa</b></div><div style="flex:1"></div>';
   hub.insertBefore(top,hb);
   if(tr)top.appendChild(tr);
-  window.v2Title=function(){try{var b=nav.querySelector('button.on'),t=b?b.textContent.trim():'';document.getElementById('v2tn').textContent=t||'Ana sayfa';document.getElementById('v2ts').textContent=S&&S.my?(S.my.n+' · Sezon '+S.season):'';}catch(e){}};
+  window.v2Title=function(){try{var b=nav.querySelector('button.on'),t=b?b.textContent.trim():'';var ph=S&&S.phase;if(S&&S.tab===0&&(ph==='press'||ph==='post'))t='Basın odası';else if(S&&S.tab===0&&ph==='matchday')t='Maç günü';else if(S&&S.tab===0&&(ph==='report'||ph==='ereport'))t='Maç raporu';document.getElementById('v2tn').textContent=t||'Ana sayfa';document.getElementById('v2ts').textContent=S&&S.my?(S.my.n+' · Sezon '+S.season):'';}catch(e){}};
 })();
 
 var _renderV2=render;render=function(){var r=_renderV2.apply(this,arguments);try{v2Title();}catch(e){}return r;};
@@ -31,3 +31,14 @@ var ex='';try{ex=extras();}catch(e){}
 return '<div class="v2home">'+hero+cta+tiles+form+(asst?'<div class="v2asst">'+asst+'</div>':'')+'<div class="v2ex">'+ex+'</div></div>';}
 var _calV2=cal;cal=function(){if(S.phase==='days'||S.phase==='matchday'){var h=null;try{h=v2Home();}catch(e){h=null;}if(h)return h;}return _calV2();};
 try{v2Title();}catch(e){}
+/* ===== Basın toplantısı (v2): sahne solda ölçülü, soru ve cevaplar sağda büyük kartlar ===== */
+function v2Tone(a){var s=a[1]+a[2];return s>=3?['Olumlu','ti-thumb-up','ok']:s<=0?['Riskli','ti-flame','bad']:['Dengeli','ti-scale','mid'];}
+pressFull=function(info){var q=S.q,rp=q.rep,ini=rp.name.split(' ').map(function(x){return x.charAt(0);}).join('').slice(0,2),hue=rp.seed%360,pre=S.phase==='press',att=(rp.att||'').toLowerCase(),attC=att.indexOf('destek')>=0?'ok':att.indexOf('eleştir')>=0||att.indexOf('sert')>=0?'bad':'mid';
+var who='<div class="v2rep"><span class="v2rav" style="background:hsl('+hue+',45%,38%)">'+ini+'</span><div class="v2rn"><b>'+rp.name+'</b><span>'+rp.outlet+'</span></div><span class="v2tag '+attC+'">'+rp.att+'</span></div>';
+var left='<div class="v2pl"><div class="v2stage"><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid meet" role="img"><title>Basın odası</title>'+room(rp)+'</svg><span class="v2live"><i></i>CANLI · '+(pre?'MAÇ ÖNCESİ':'MAÇ SONU')+'</span></div>'+
+'<div class="v2pinfo">'+(info?'<div class="v2res">'+info+'</div>':'')+'<div class="v2pm"><div><span>Moral</span><b>'+S.morale+'</b></div><div><span>Yönetim</span><b>'+S.board+'</b></div><div><span>Hafta</span><b>'+Math.min(S.wk,34)+'</b></div></div></div></div>',right;
+if(!S.ans){right=who+'<div class="v2q"><i class="v2qm">“</i>'+q.q+'</div><div class="v2ans">'+q.a.map(function(a,i){var t=v2Tone(a);return '<button class="v2a '+t[2]+'" data-act="ans" data-i="'+i+'"><span class="v2at"><i class="ti '+t[1]+'"></i>'+t[0]+'</span><span class="v2ax">'+a[0]+'</span></button>';}).join('')+'</div><button class="ch v2asb" data-act="asst"><i class="ti ti-user-share"></i> Toplantıya asistanını gönder</button>';}
+else if(S.ans.asst){right=who+'<div class="v2q sm">Asistanını gönderdin. Açıklaması yarın basında yer alacak.</div><button class="l v2go" data-act="cont">Devam <i class="ti ti-player-play"></i></button>';}
+else{var a=q.a[S.ans.i],P=[];try{P=kwReact(a[0]+' '+q.q,a[1]+a[2]);}catch(e){}var H=['@tribunyorum','@kale_arkasi','@haftasonu_mac'],fx=function(l,v){return '<span class="v2fx '+(v>0?'ok':v<0?'bad':'mid')+'">'+l+' '+(v>0?'+':'')+v+'</span>';};
+right=who+'<div class="v2q sm"><i class="v2qm">“</i>'+a[0]+'</div><div class="v2fxs">'+fx('Moral',a[1])+fx('Yönetim güveni',a[2])+'</div><div class="v2soc">'+P.slice(0,3).map(function(t,i){return '<div class="v2tw"><b>'+H[(rp.seed+i)%3]+'</b><span>'+t+'</span><em><i class="ti ti-heart"></i> '+(20+(rp.seed*(i+3))%480)+'</em></div>';}).join('')+'</div><button class="l v2go" data-act="cont">Devam <i class="ti ti-player-play"></i></button>';}
+return '<div class="v2press">'+left+'<div class="v2pr">'+right+'</div></div>';};
