@@ -138,3 +138,18 @@ button{-webkit-tap-highlight-color:transparent}
 .pav{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px}
 .pst2{display:flex;gap:18px;margin-top:3px;font-size:11px}
 .pcard{display:inline-block;margin:4px 0;background:#0A0D14;border:1px solid #2A3348;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px}
+.pf .ntag{display:none}
+.pqt{font-size:12.5px}.rwho b{font-size:12px}.rav{width:24px;height:24px;font-size:10px}.pq{top:30px;width:62%;padding:6px 10px}.qm{font-size:20px}
+#htov{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;text-align:center;padding:14px 22px;min-width:340px;background:#0E131Ef2;border:1px solid var(--ac)}
+#wx{position:absolute;inset:0;pointer-events:none;z-index:1}
+#wx.night{background:radial-gradient(ellipse 30% 40% at 8% 6%,rgba(255,250,220,.16),transparent 70%),radial-gradient(ellipse 30% 40% at 92% 6%,rgba(255,250,220,.16),transparent 70%),radial-gradient(ellipse 35% 30% at 50% 50%,rgba(255,255,240,.06),transparent 70%),linear-gradient(rgba(2,6,24,.42),rgba(2,6,24,.32))}
+#wx.rain:after,#wx.snow:after{content:"";position:absolute;inset:0;animation:rn .45s linear infinite}
+#wx.rain:after{background:repeating-linear-gradient(105deg,rgba(200,220,255,.22) 0 1px,transparent 1px 14px);background-size:100% 60px}
+#wx.rain{background-color:rgba(20,30,50,.18)}#wx.night.rain{background-color:transparent}
+#wx.snow:after{background-image:radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1.5px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.5px);background-size:40px 40px,70px 70px;background-position:0 0,20px 30px;animation:sn 3s linear infinite}
+@keyframes rn{from{background-position:0 0}to{background-position:-12px 60px}}
+@keyframes sn{from{background-position:0 0,20px 30px}to{background-position:-20px 40px,0 100px}}
+#pfov{display:none;position:absolute;inset:0;z-index:60;background:#000a;align-items:center;justify-content:center}
+#tut{display:none;position:absolute;inset:0;z-index:70;background:#0007;align-items:flex-end;justify-content:center;padding-bottom:40px}
+.tutc{width:440px;border-color:var(--ac);box-shadow:0 10px 40px #000c}
+.tuton{position:relative;z-index:71;outline:2px solid var(--ac2);outline-offset:2px;border-radius:8px;box-shadow:0 0 0 6px var(--glow)}
