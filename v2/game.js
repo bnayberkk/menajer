@@ -232,6 +232,7 @@ var FMc={'4-3-3':[1.04,0.99,0.98],'4-4-2':[1,1,1],'3-5-2':[0.98,1.04,0.97],'4-5-
 var ROWX=[0.05,0.15,0.25,0.36,0.47,0.58,0.68,0.78],COLY=[0.1,0.35,0.5,0.65,0.9],RLN=['Defansif','Destek','Hücum'],RLC=[AC,'#C9782E',RED];
 var ROFF=[[-0.03,-0.02],[0,0.05],[0.04,0.13]],LF=[0,0.7,1,0.9];
 var tac={fm:'4-3-3',t:50,p:50,h:50,w:50,pr:50,z:[1,1,1]},OPP={fm:'4-4-2',t:50,p:50,h:50,w:50,pr:50};
+function stf(e,v){if(e._t!==v){e.setAttribute('transform',v);e._t=v;}}
 var FF=false,BPv=null,st,tA,tB,sqA,sqB,lineA,lineB,listA,listB,PA,PB,ball={x:0.5,y:0.5},RF={x:0.5,y:0.3},AR=[{x:0.3},{x:0.7}],hd=null,mode='hold',ph=0,wt=0,fl=null,shotQ=[],goalT=0,RT={po:0.5,xa:1,xb:1},last=0,acc=0,selOut=-1,selIn=-1,spi=1,tab=0,wasRun=true,wasRun2=true,homeA=true,drib=false,gA=[],gB=[],HRA=[],HRB=[],BL=null,BS,RFe,GT,ARe=[],FLe=[],BBg,BBr,BBt,HL,VRg,TRe,RPg,FLS=[],NGE=[],CFe=[],FRe=[],bub=null,rsArm=false,ph2=0,selP=-1,dragI=-1,dragMoved=false,dragStart=null,cam=0,CRel=[],GAel=null,jump=null,vr=null,flag=null,BLD=[0,0],prevR=null,lastWhy='',TR=[],REC=[],rep2=null,pendRep=false,lastFl=0,ballLock=null,netFx=null,celeb=null,CF=[],FLR=[],fxStart=0,chain={a:null,n:0,x:0},offA=[],offB=[],wdA=[],wdB=[];
 var CAMS=[{k:0.25,wn:740,yf:150,yn:330},{k:0.12,wn:700,yf:138,yn:326},{k:0.04,wn:660,yf:128,yn:322}],TSC=0.6;
 var CMP={K:{K:1,D:0.3,O:0.3,F:0.3},D:{K:0.2,D:1,O:0.8,F:0.5},O:{K:0.2,D:0.82,O:1,F:0.86},F:{K:0.2,D:0.55,O:0.88,F:1}};
@@ -509,7 +510,7 @@ if(!rep2&&mode==='fly'&&fl){var qq=Math.min(1,fl.t/fl.dur);arc=Math.sin(Math.PI*
 if(rep2){rep2.i+=(typeof repStep==='function'?repStep(dt):dt*0.4/16.7);var fr0=rep2.f[Math.min(rep2.f.length-1,Math.floor(rep2.i))];pa=fr0.a;pb=fr0.b;bxx=fr0.bx;byy=fr0.by;arc=fr0.arc;if(rep2.i>=rep2.f.length-1)endRep();}
 else if(moving){REC.push({t:last,a:PA.map(cp),b:PB.map(cp),bx:ball.x,by:ball.y,arc:arc});if(REC.length>480)REC.shift();}
 var carr=!rep2&&hd&&(mode==='hold'||mode==='wait')?hd:null;
-for(var j=0;j<11;j++){var qa=PJ(pa[j].x,pa[j].y),qb=PJ(pb[j].x,pb[j].y);gA[j].setAttribute('transform','translate('+qa[0].toFixed(1)+' '+qa[1].toFixed(1)+') scale('+(ps(pa[j].y)*TSC).toFixed(2)+')');gB[j].setAttribute('transform','translate('+qb[0].toFixed(1)+' '+qb[1].toFixed(1)+') scale('+(ps(pb[j].y)*TSC).toFixed(2)+')');HRA[j].setAttribute('opacity',carr&&carr.a&&carr.i===j?1:0);HRB[j].setAttribute('opacity',carr&&!carr.a&&carr.i===j?1:0);}
+for(var j=0;j<11;j++){var qa=PJ(pa[j].x,pa[j].y),qb=PJ(pb[j].x,pb[j].y);stf(gA[j],'translate('+qa[0].toFixed(1)+' '+qa[1].toFixed(1)+') scale('+(ps(pa[j].y)*TSC).toFixed(2)+')');stf(gB[j],'translate('+qb[0].toFixed(1)+' '+qb[1].toFixed(1)+') scale('+(ps(pb[j].y)*TSC).toFixed(2)+')');HRA[j].setAttribute('opacity',carr&&carr.a&&carr.i===j?1:0);HRB[j].setAttribute('opacity',carr&&!carr.a&&carr.i===j?1:0);}
 var qr=PJ(RF.x,RF.y);RFe.setAttribute('transform','translate('+qr[0].toFixed(1)+' '+qr[1].toFixed(1)+') scale('+(ps(RF.y)*0.5).toFixed(2)+')');
 var a0=PJ(AR[0].x,0.012),a1=PJ(AR[1].x,0.988);
 ARe[0].setAttribute('transform','translate('+a0[0].toFixed(1)+' '+a0[1].toFixed(1)+') scale('+(ps(0.012)*0.55).toFixed(2)+')');ARe[1].setAttribute('transform','translate('+a1[0].toFixed(1)+' '+a1[1].toFixed(1)+') scale('+(ps(0.988)*0.55).toFixed(2)+')');
