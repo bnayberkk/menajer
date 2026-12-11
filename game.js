@@ -201,7 +201,7 @@ L.forEach(function(t,i){var col=S.myLg===0?(i<2?'#4C8DFF':i===2?'#F2994A':i===3?
 return h+'<div class="m" style="margin:8px 0">'+(S.myLg===0?'Mavi: Şampiyonlar Ligi (1. lig aşaması, 2. ön eleme) · Turuncu: Avrupa Ligi · Yeşil: Konferans Ligi · Kırmızı: son 3 takım 1. Lig\'e düşer.':'Yeşil: ilk 3 takım Süper Lig\'e çıkar.')+'</div>';}
 function fixView(){return '<div style="font-size:18px;font-weight:500;margin-bottom:6px">Fikstür</div>'+fixBlock(S.half);}
 function squadView(){var sq=sqOf(S.my).slice().sort(function(a,b){return SP.indexOf(a.p)-SP.indexOf(b.p)||b.r-a.r;}),tag=['Kadro: gerçek','Kadro: kısmen gerçek, * işaretliler otomatik','Kadro: otomatik üretildi'][S.my.real===2?0:S.my.real===1?1:2];
-var h='<div style="font-size:18px;font-weight:500">Kadro</div><div class="m" style="margin-bottom:6px">'+tag+'. Reytingler tahminidir. Kırmızı: sakat. Bit: bitiricilik, Sürme: top sürme, Kapma: top kapma, Yetenek: çalım ve pozisyon üretme. Oyuncuya dokun: profil.</div><div class="kd2 m" style="border:0"><span>#</span><span>Oyuncu</span><span>Ort</span><span>Pas</span><span>Hız</span><span>Bit</span><span>Sürme</span><span>Kapma</span><span>Yetenek</span></div>';
+var h='<div style="font-size:18px;font-weight:500">Kadro</div><div class="m" style="margin-bottom:6px">'+tag+'. Reytingler tahminidir. Kırmızı: sakat. Bit: bitiricilik, Sürme: top sürme, Kapma: top kapma, Yetenek: çalım ve pozisyon üretme. Oyuncuya dokun: profil.</div><div class="kd2 m" style="border:0"><span>#</span><span>Oyuncu</span><span>Ort</span><span>Pas</span><span>Hız</span><span>Bit</span><span>Sürme</span><span>Kapma</span><span>Özel yetenek</span></div>';
 sq.forEach(function(p){h+='<div class="kd2"><span class="m">'+p.num+'</span><span data-pfn="'+encodeURIComponent(p.n)+'" style="cursor:pointer;'+(p.inj?'color:'+RED:'')+'">'+p.n+(p.ph?'*':'')+' <span class="m">'+(p.fp||p.p)+(p.gl?' · '+p.gl+' gol':'')+(typeof pStat==='function'?pStat(p):'')+'</span></span><span style="font-weight:500">'+p.r+'</span><span>'+p.pas+'</span><span>'+p.spd+'</span><span>'+p.fin+'</span><span>'+p.car+'</span><span>'+p.tck+'</span><span style="font-weight:600;color:var(--ac2)">'+yt(p)+'</span></div>';});return h;}
 function endView(){var up=S.endLg===0?'Süper Lig':'1. Lig',res=S.endLg===0?(S.endPos>15?'Düştün':'Ligde kaldın'):(S.endPos<=3?'Yükseldin':'Ligde kaldın');function lst(a){return a.map(function(t){return '<div class="rr"><span>'+t.n+'</span><span class="m">'+(t.my?'Sen':'')+'</span></div>';}).join('');}
 return '<div class="m">Sezon '+S.season+' bitti</div><div style="font-size:22px;font-weight:500;margin:2px 0 6px">'+up+': '+S.endPos+'. sıra</div><div class="c" style="margin-bottom:8px">'+res+'. Şampiyon (Süper Lig): '+S.champ+'.</div><div class="two" style="height:auto"><div class="b"><div class="m">Düşenler</div>'+lst(S.rel)+'</div><div class="b"><div class="m">Yükselenler</div>'+lst(S.pro)+'</div></div><button class="l" data-act="new" style="margin-top:10px">Yeni sezona başla</button>';}
@@ -228,7 +228,7 @@ render();};
 document.querySelectorAll('[data-nav]').forEach(function(b){b.onclick=function(){S.tab=+b.dataset.nav;if(S.tab===2)S.half=Math.min(1,Math.floor((Math.min(S.wk,34)-1)/17));document.querySelectorAll('[data-nav]').forEach(function(x){x.classList.toggle('on',x===b);});render();};});
 function show(id){document.querySelectorAll('.sc').forEach(function(e){e.classList.toggle('on',e.id===id);});}
 /* ---- canlı maç motoru ---- */
-var FMc={'4-3-3':[1.04,0.99,0.98],'4-4-2':[1,1,1],'3-5-2':[0.98,1.04,0.97]},CN={'4-3-3':[4,3,3],'4-4-2':[4,4,2],'3-5-2':[3,5,2]},SPD=[0.5,1,2,4],SL=['0,5x','1x','2x','4x'],CNM=['Yan','Yüksek','Kuş bakışı'];
+var FMc={'4-3-3':[1.04,0.99,0.98],'4-4-2':[1,1,1],'3-5-2':[0.98,1.04,0.97],'4-5-1':[0.93,1.06,1.03],'5-3-2':[0.95,0.98,1.07],'3-4-3':[1.07,0.98,0.94]},CN={'4-3-3':[4,3,3],'4-4-2':[4,4,2],'3-5-2':[3,5,2],'4-5-1':[4,5,1],'5-3-2':[5,3,2],'3-4-3':[3,4,3]},SPD=[0.5,1,2,4],SL=['0,5x','1x','2x','4x'],CNM=['Yan','Yüksek','Kuş bakışı'];
 var ROWX=[0.05,0.15,0.25,0.36,0.47,0.58,0.68,0.78],COLY=[0.1,0.35,0.5,0.65,0.9],RLN=['Defansif','Destek','Hücum'],RLC=[AC,'#C9782E',RED];
 var ROFF=[[-0.03,-0.02],[0,0.05],[0.04,0.13]],LF=[0,0.7,1,0.9];
 var tac={fm:'4-3-3',t:50,p:50,h:50,w:50,pr:50,z:[1,1,1]},OPP={fm:'4-4-2',t:50,p:50,h:50,w:50,pr:50};
@@ -297,10 +297,10 @@ if(stuck&&adv>0.72&&!shotQ.length&&Math.random()<0.6){shotQ.push({a:isA,out:Math
 if(stuck&&adv<=0.62&&gap>0.07){drib=true;chain.n=0;chain.x=adv;return;}
 if(k>0){var cf=[0,0.55,0.85,1][k],pc=gap>0.16?(0.45+0.4*((L[hd.i].car+yt(L[hd.i]))/2-55)/45)*cf:(yt(L[hd.i])>80?0.18:0.08);if(adv>0.8)pc*=0.5;if(stuck&&gap>0.1)pc=0.95;if(Math.random()<clp(pc,0,0.95)){drib=true;return;}}
 pass(false,stuck);}
-function vis(sd){if(mode==='recv'){rcvT+=sd;var hq=(hd.a?PA:PB)[hd.i];if(Math.hypot((hq.x-ball.x)*1.6,hq.y-ball.y)<0.022||rcvT>1800){mode='hold';ph=250;}return;}
+function vis(sd){if(mode==='recv'){rcvT+=sd;var hq=(hd.a?PA:PB)[hd.i];if(Math.hypot((hq.x-ball.x)*1.6,hq.y-ball.y)<0.022||rcvT>1800){if(rcvT>1800){hq.x=ball.x;hq.y=ball.y;}mode='hold';ph=250;}return;}
 if(mode==='wait'){wt-=sd;if(wt<=0)mode='hold';return;}
 if(mode==='hold'){ph+=sd;if(ph>=450){ph=0;decide();}}
-else{fl.t+=sd;var q=Math.min(1,fl.t/fl.dur);ball.x=fl.sx+(fl.ex-fl.sx)*q;ball.y=fl.sy+(fl.ey-fl.sy)*q;if(q>=1)land();}
+else{fl.t+=sd;var q=Math.min(1,fl.t/fl.dur),qe=fl.kind==='shot'?1-Math.pow(1-q,1.25):1-Math.pow(1-q,1.8);ball.x=fl.sx+(fl.ex-fl.sx)*qe;ball.y=fl.sy+(fl.ey-fl.sy)*qe+(fl.curve?Math.sin(Math.PI*q)*fl.curve:0);if(q>=1)land();}
 if(st.half===2&&st.min>=90+(st.et2||0)&&!shotQ.length&&mode==='hold')finish();}
 function aiStep(){var m=st.min;
 if(m>=48&&st.subsB<5&&m-st.lastB>=3){var bi=1,bv=999;lineB.forEach(function(p,i){if(i>0&&p.en<bv){bv=p.en;bi=i;}});var c=lineB[bi];
