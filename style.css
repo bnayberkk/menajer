@@ -54,3 +54,6 @@ input[type=color]{width:28px;height:28px;padding:0;border:1px solid #27324F;bord
 #pnb{flex:1;min-height:0;position:relative}
 
 html,body{margin:0;background:#000;height:100%;overflow:hidden}
+*{scrollbar-width:thin;scrollbar-color:#3A4C80 transparent}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-thumb{background:#3A4C80;border-radius:4px}::-webkit-scrollbar-track{background:transparent}
+.a,.b{overflow-x:hidden}
