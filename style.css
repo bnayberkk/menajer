@@ -106,3 +106,5 @@ button{-webkit-tap-highlight-color:transparent}
 #tbar .ib.on,#tbar .ib.sel{background:linear-gradient(180deg,var(--ac2),var(--ac));color:var(--ink)}
 #tbar .ib.on i,#tbar .ib.sel i{color:var(--ink)}
 #tbar #skr{flex-direction:row;height:34px;background:linear-gradient(180deg,#F26A6A,#D64545)!important}
+
+#nav button{height:52px}

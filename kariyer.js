@@ -1,0 +1,107 @@
+/* ---- Kariyer katmanı: Avrupa kupaları, yabancı ligler, karne, asistan, maç raporu, armalar ----
+   game.js'deki fonksiyonları sarmalar; game.js'den sonra yüklenir. */
+var WLD=[
+['İngiltere','Premier League',[['Arsenal',88,'#EF0107','#FFFFFF'],['Manchester City',87,'#6CABDD','#1C2C5B'],['Liverpool',87,'#C8102E','#F6EB61'],['Chelsea',84,'#034694','#FFFFFF'],['Newcastle United',82,'#241F20','#FFFFFF'],['Manchester United',82,'#DA291C','#FBE122'],['Tottenham Hotspur',81,'#FFFFFF','#132257'],['Aston Villa',81,'#670E36','#95BFE5'],['Brighton',78,'#0057B8','#FFFFFF'],['West Ham United',77,'#7A263A','#1BB1E7']]],
+['İspanya','La Liga',[['Real Madrid',89,'#FFFFFF','#FEBE10'],['Barcelona',88,'#A50044','#004D98'],['Atlético Madrid',85,'#CB3524','#FFFFFF'],['Athletic Bilbao',81,'#EE2523','#FFFFFF'],['Villarreal',80,'#FFE667','#005187'],['Real Sociedad',79,'#0067B1','#FFFFFF'],['Real Betis',79,'#00954C','#FFFFFF'],['Sevilla',77,'#FFFFFF','#D7001F'],['Girona',77,'#CD2534','#FFFFFF'],['Valencia',76,'#FFFFFF','#EE3524']]],
+['İtalya','Serie A',[['Inter',86,'#0068A8','#111111'],['Napoli',84,'#12A0D7','#FFFFFF'],['Juventus',84,'#FFFFFF','#111111'],['Milan',83,'#FB090B','#111111'],['Atalanta',82,'#1E71B8','#111111'],['Roma',81,'#8E1F2F','#F0BC42'],['Lazio',80,'#87D8F7','#FFFFFF'],['Bologna',79,'#1A2F48','#A21C26'],['Fiorentina',78,'#482E92','#FFFFFF'],['Como',77,'#0D3A79','#FFFFFF']]],
+['Almanya','Bundesliga',[['Bayern München',88,'#DC052D','#FFFFFF'],['Bayer Leverkusen',84,'#E32221','#111111'],['Borussia Dortmund',83,'#FDE100','#111111'],['RB Leipzig',82,'#FFFFFF','#DD0741'],['Eintracht Frankfurt',80,'#E1000F','#111111'],['Stuttgart',80,'#FFFFFF','#E32219'],['Freiburg',78,'#111111','#FFFFFF'],['Hoffenheim',77,'#1961B5','#FFFFFF'],['Mainz',76,'#C3141E','#FFFFFF'],['Wolfsburg',76,'#65B32E','#FFFFFF']]],
+['Fransa','Ligue 1',[['Paris Saint-Germain',88,'#004170','#DA291C'],['Marseille',81,'#2FAEE0','#FFFFFF'],['Monaco',81,'#E51B22','#FFFFFF'],['Lille',80,'#E01E13','#20325F'],['Lyon',79,'#FFFFFF','#14387F'],['Lens',78,'#FFD200','#EC1C24'],['Nice',77,'#111111','#C8102E'],['Rennes',77,'#E13327','#111111'],['Strasbourg',76,'#009FE3','#FFFFFF'],['Brest',75,'#E30613','#FFFFFF']]],
+['Portekiz','Liga Portugal',[['Sporting CP',82,'#008057','#FFFFFF'],['Benfica',81,'#E83030','#FFFFFF'],['Porto',81,'#0B3A8C','#FFFFFF'],['Braga',77,'#D71920','#FFFFFF'],['Vitória SC',74,'#FFFFFF','#111111'],['Famalicão',73,'#1B3F8F','#FFFFFF'],['Gil Vicente',72,'#D71920','#FFFFFF'],['Rio Ave',71,'#1A7A3A','#FFFFFF'],['Moreirense',71,'#13863B','#FFFFFF'],['Estoril',71,'#FFD200','#1B3F8F']]],
+['Hollanda','Eredivisie',[['PSV',80,'#ED1C24','#FFFFFF'],['Ajax',79,'#FFFFFF','#D2122E'],['Feyenoord',79,'#E30613','#FFFFFF'],['AZ',76,'#DB0021','#FFFFFF'],['Twente',75,'#E3001B','#FFFFFF'],['Utrecht',74,'#E30613','#FFFFFF'],['NEC',73,'#C8102E','#1A7A3A'],['Go Ahead Eagles',72,'#C8102E','#FFD200'],['Heerenveen',71,'#1D4E9E','#FFFFFF'],['Sparta Rotterdam',71,'#E30613','#FFFFFF']]]];
+var ECN={UCL:'Şampiyonlar Ligi',UCLQ:'Şampiyonlar Ligi ön eleme',UEL:'Avrupa Ligi',UECL:'Konferans Ligi'},EST={q:'Ön eleme',lp:'Lig aşaması',po:'Play-off',r16:'Son 16',qf:'Çeyrek final',sf:'Yarı final',f:'Final'};
+var EWK={q:2,lp:[3,5,7,9,12,14,16,18],po:21,r16:24,qf:27,sf:30,f:33},NXT={po:'r16',r16:'qf',qf:'sf',sf:'f'};
+var EPR={UCL:[2.1,0.7,1.0,11,12.5,15,18.5,4],UEL:[0.45,0.15,0.3,1.8,2.0,3.0,4.0,8],UECL:[0.4,0.13,0.2,0.8,1.0,2.0,3.0,7]};/* galibiyet, beraberlik, tur, son16, çf, yf, final, kupa (milyon €) */
+function wTeams(){var a=[];(S.W||[]).forEach(function(w){a=a.concat(w.L);});return a;}
+function rrFix(L){var arr=shuf(L.slice()),n=L.length,rounds=[];for(var r=0;r<n-1;r++){var rd=[];for(var i=0;i<n/2;i++)rd.push([arr[i],arr[n-1-i]]);rounds.push(rd);arr.splice(1,0,arr.pop());}return rounds.concat(rounds.map(function(rd){return rd.map(function(p){return[p[1],p[0]];});}));}
+function buildWorld(){S.W=WLD.map(function(d){var L=d[2].map(function(x){return mkT(x[0],x[1],{c1:x[2],c2:x[3],cap:30000+Math.round(x[1]-70)*2500,fan:Math.min(10,Math.round((x[1]-68)/2)),sd:x[0]+' Stadyumu'});});return{c:d[0],n:d[1],L:L,fx:rrFix(L),r:0};});S.wl=0;}
+function simWorld(){if(!S.W)return;S.W.forEach(function(w){var tgt=Math.min(w.fx.length,Math.floor((S.wk-1)*w.fx.length/34));while(w.r<tgt){w.fx[w.r].forEach(function(p){var g=sc(p[0],p[1]);add(p[0],g[0],g[1]);add(p[1],g[1],g[0]);});w.r++;}});}
+function money(m){S.money=Math.round(((S.money||0)+m)*100)/100;}
+function initEuro(code){S.euro=null;if(!code)return;S.euro={comp:code==='UCLQ'?'UCL':code,st:code==='UCLQ'?'q':'lp',lpN:0,pts:0,res:[],used:{},prize:0};}
+function euroQualCode(pos,lg){if(lg!==0)return null;return pos===1?'UCL':pos===2?'UCLQ':pos===3?'UEL':pos===4?'UECL':null;}
+function euroWeekNow(){var e=S.euro;if(!e||e.st==='out'||e.st==='won')return false;var w=e.st==='lp'?EWK.lp[e.lpN]:EWK[e.st];return w===S.wk&&!e.done;}
+function drawOpp(){var e=S.euro,band=e.comp==='UCL'?[80,99]:e.comp==='UEL'?[75,84]:[70,79],ko=e.st!=='lp'&&e.st!=='q';if(ko)band=[band[0]+(e.st==='f'?4:e.st==='sf'?3:e.st==='qf'?2:1),99];
+var pool=wTeams().filter(function(t){return t.pw>=band[0]&&t.pw<=band[1]&&!e.used[t.n];});if(!pool.length)pool=wTeams().filter(function(t){return !e.used[t.n];});var o=pool[Math.floor(Math.random()*pool.length)];e.used[o.n]=1;return o;}
+function euroPrep(){var e=S.euro;if(!e.next)e.next={opp:drawOpp(),home:e.st==='f'?true:Math.random()<0.5,stage:e.st,neutral:e.st==='f'};return e.next;}
+function euroRes(gs,gc){var e=S.euro,m=e.next,P=EPR[e.comp];m.gs=gs;m.gc=gc;e.done=true;
+if(m.stage!=='lp'&&m.stage!=='q'&&gs===gc){var pw=sqOf(S.my)?S.my.pw:75,win=Math.random()<clp(0.5+(pw-m.opp.pw)/60,0.25,0.75);m.pen=win?'5-4':'4-5';}
+var won=gs>gc||(m.pen&&m.pen==='5-4'),lost=!won&&(gs<gc||m.pen);e.res.push(m);e.next=null;
+if(m.stage==='lp'){e.lpN++;e.pts+=gs>gc?3:gs===gc?1:0;money(gs>gc?P[0]:gs===gc?P[1]:0);if(e.lpN>=8){e.st=e.pts>=16?'r16':e.pts>=9?'po':'out';if(e.st!=='out')money(P[2]);}}
+else if(m.stage==='q'){if(won){e.st='lp';money(P[2]);}else{e.comp='UEL';e.st='lp';}}
+else{if(won){if(m.stage==='f'){e.st='won';money(P[7]);mor(10,15);}else{e.st=NXT[m.stage];money(P[{po:2,r16:3,qf:4,sf:5}[m.stage]]);}}else{e.st='out';if(m.stage==='f')money(P[6]);}}
+mor(won?2:lost?-2:0,won?2:lost?-1:0);}
+function euroSim(){var m=euroPrep(),H=m.home?S.my:m.opp,A=m.home?m.opp:S.my,g=sc(H,A);euroRes(m.home?g[0]:g[1],m.home?g[1]:g[0]);}
+/* ---- armalar ---- */
+function badge(t,s){s=s||16;var a=(t.c1||'#555').toUpperCase(),b=(t.c2||'#fff').toUpperCase();if(a===b)b='#FFFFFF';var w=t.n.replace(/(FK|S\.K\.|SK)$/,'').trim().split(/\s+/),ini=(w.length>1?w[0].charAt(0)+w[1].charAt(0):w[0].slice(0,2)).toUpperCase(),tc=lum(a)>150?'#111':'#fff';
+return '<svg width="'+s+'" height="'+Math.round(s*1.15)+'" viewBox="0 0 20 23" style="vertical-align:-3px;flex:none"><path d="M10 1L19 4V11Q19 18 10 22Q1 18 1 11V4Z" fill="'+a+'" stroke="'+b+'" stroke-width="1.6"/><path d="M1 11Q10 9 19 11" stroke="'+b+'" stroke-width="1.2" fill="none" opacity=".6"/><text x="10" y="11.5" font-size="7" font-weight="700" text-anchor="middle" fill="'+tc+'" font-family="system-ui">'+ini+'</text></svg>';}
+/* ---- asistan raporu ---- */
+function topXI(o){var sq=sqOf(o).filter(function(p){return !p.inj;}).sort(function(a,b){return b.r-a.r;}),pick=function(g,n){return sq.filter(function(p){return p.p===g;}).slice(0,n);};return{D:pick('D',4),O:pick('O',3),F:pick('F',3),K:pick('K',1)};}
+function avgK(a,k){return a.length?a.reduce(function(s,p){return s+p[k];},0)/a.length:60;}
+function asstTips(o,home){var X=topXI(o),me=topXI(S.my),t=[],star=X.D.concat(X.O,X.F).sort(function(a,b){return b.r-a.r;})[0],fin=X.F.slice().sort(function(a,b){return b.fin-a.fin;})[0];
+var dS=avgK(X.D,'spd'),dT=avgK(X.D,'tck'),oP=avgK(X.O,'pas'),fF=avgK(X.F,'fin'),fS=avgK(X.F,'spd'),mF=avgK(me.F,'spd');
+t.push('En tehlikeli oyuncuları <b>'+star.n+'</b> ('+star.r+'). '+(star.p==='F'?'Ceza sahası çevresinde yalnız bırakmayalım.':star.p==='O'?'Oyunu o kuruyor; baskıyla pas açılarını kapatalım.':'Hava toplarında dikkatli olalım.'));
+if(fin&&fin!==star)t.push('Bitiricilikte <b>'+fin.n+'</b> öne çıkıyor ('+fin.fin+'). Ona şut alanı vermeyelim.');
+if(dS<mF-4)t.push('Savunmaları bizim forvetlerden yavaş ('+Math.round(dS)+' / '+Math.round(mF)+'). Hızlı forvetlerle arkaya koşu yapalım, <b>hücum temposunu</b> artıralım.');else if(dT>72)t.push('Savunmaları top kapmada güçlü ('+Math.round(dT)+'). Topu fazla sürmeyelim, <b>kısa pas</b> oynayalım.');
+if(oP>74)t.push('Orta sahaları pasta iyi ('+Math.round(oP)+'). <b>Pres</b> ile oyun kurmalarını zorlaştıralım.');
+if(fS>76)t.push('Forvetleri hızlı ('+Math.round(fS)+'). Savunma hattını <b>derin</b> tutmak riskimizi azaltır.');
+var f=o.form||0;t.push(f>1.5?'Formdalar, ilk 15 dakika dikkatli başlayalım.':f<-1.5?'Formları düşük; erken gol onları çökertir.':(home?'Taraftar önünde oynuyoruz; baskılı başlayalım.':'Deplasmandayız; ilk dakikalarda kompakt kalalım.'));return t.slice(0,4);}
+function asstCard(o,home){return '<div class="c" style="margin-top:8px;border-left:3px solid var(--ac)"><div class="row" style="margin-bottom:3px"><b style="font-weight:600"><i class="ti ti-clipboard-text"></i> Asistan raporu</b><span class="m">'+o.n+'</span></div>'+asstTips(o,home).map(function(x){return '<div class="rr" style="font-size:11.5px;display:block">'+x+'</div>';}).join('')+'</div>';}
+/* ---- maç raporu ---- */
+function mkReport(){var A=st.A,B=st.B,tp=st.pa+st.pb||1;S.rep={a:tA.n,b:tB.n,home:homeA,ga:A.g,gb:B.g,gl:(st.gl||[]).slice(),pos:Math.round(st.pa/tp*100),rows:[['Şut',A.sh,B.sh],['İsabetli şut',A.sot,B.sot],['Gol beklentisi (xG)',A.xg.toFixed(1),B.xg.toFixed(1)],['Pas isabeti %',A.ps?Math.round(A.pok/A.ps*100):0,B.ps?Math.round(B.pok/B.ps*100):0],['Korner',A.co,B.co],['Faul',A.fo,B.fo],['Sarı kart',A.yc,B.yc],['Ofsayt',A.off,B.off]],comp:S.cur?ECN[S.cur.comp]+' · '+EST[S.cur.stage]:LGN[S.myLg]+' · Hafta '+S.wk};}
+function reportView(next){var R=S.rep;if(!R)return '';var gA=R.gl.filter(function(g){return g.a;}),gB=R.gl.filter(function(g){return !g.a;});
+var h='<div class="c" style="max-width:720px;margin:0 auto"><div class="m" style="text-align:center">'+R.comp+'</div><div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0"><b style="font-size:16px">'+R.a+'</b><span style="font-size:28px;font-weight:800;background:#05080F;border:1px solid #31406B;border-radius:10px;padding:2px 14px">'+R.ga+' - '+R.gb+'</span><b style="font-size:16px">'+R.b+'</b></div>';
+h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11.5px;margin-bottom:6px"><div>'+gA.map(function(g){return '<i class="ti ti-ball-football"></i> '+g.w+" "+g.m+"'";}).join('<br>')+'</div><div style="text-align:right">'+gB.map(function(g){return g.w+" "+g.m+"' "+'<i class="ti ti-ball-football"></i>';}).join('<br>')+'</div></div>';
+h+='<div class="m" style="text-align:center">Topla oynama</div><div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin:3px 0 8px"><div style="width:'+R.pos+'%;background:var(--ac)"></div><div style="flex:1;background:#3A4C80"></div></div><div class="row m" style="margin-top:-6px;margin-bottom:6px"><span>%'+R.pos+'</span><span>%'+(100-R.pos)+'</span></div>';
+R.rows.forEach(function(r){h+='<div class="rr"><b style="font-weight:600;width:60px">'+r[1]+'</b><span class="m">'+r[0]+'</span><b style="font-weight:600;width:60px;text-align:right">'+r[2]+'</b></div>';});
+return h+'<button class="l full" data-act="'+next+'" style="margin-top:10px">'+(next==='rep2post'?'Basın toplantısına geç':'Devam')+'</button></div>';}
+/* ---- karne ---- */
+function grade(pos,goal){var d=goal-pos;return d>=3?'A+':d>=1?'A':d===0?'B':d>=-2?'C':d>=-5?'D':'F';}
+function karneHTML(){var p=S.past||[],c=p[p.length-1];if(!c)return '';var pr=p[p.length-2];
+var h='<div class="c" style="margin:8px 0"><div class="row"><b style="font-weight:600">Sezon karnesi</b><span style="font-size:22px;font-weight:800;color:var(--ac2)">'+c.gr+'</span></div><div class="m">Hedef: '+c.goal+' · Bitiriş: '+c.pos+'. sıra · '+c.pts+' puan · '+c.gf+' gol</div>'+(c.eu?'<div class="m">Avrupa: '+c.eu+'</div>':'')+(c.q?'<div style="margin-top:4px">Gelecek sezon: <b style="color:var(--ac2)">'+ECN[c.q]+'</b></div>':'');
+if(pr)h+='<div class="m" style="margin-top:4px">Geçen sezon: '+pr.pos+'. sıra, '+pr.pts+' puan → '+(c.pts>=pr.pts?'<b style="color:'+GRN+'">+'+(c.pts-pr.pts)+' puan</b>':'<b style="color:'+RED+'">'+(c.pts-pr.pts)+' puan</b>')+'</div>';
+if(p.length>1)h+='<div style="margin-top:6px">'+p.map(function(x){return '<div class="rr"><span>Sezon '+x.s+'</span><span class="m">'+x.pos+'. · '+x.pts+' P · '+x.gr+(x.eu?' · '+x.eu:'')+'</span></div>';}).join('')+'</div>';return h+'</div>';}
+function euroSum(){var e=S.euro;if(!e)return '';return ECN[e.comp]+' · '+(e.st==='won'?'Şampiyon':e.st==='out'?((e.res.length&&e.res[e.res.length-1].stage!=='lp')?EST[e.res[e.res.length-1].stage]+'\'da elendi':'Lig aşamasında elendi'):EST[e.st]);}
+/* ---- avrupa ekranı ---- */
+function euroCardMatch(){var m=euroPrep(),e=S.euro;return '<div class="c" style="border-left:3px solid #F2C94C"><div class="m">'+ECN[e.comp]+' · '+EST[m.stage]+(m.neutral?' · tarafsız saha':'')+'</div><div style="display:flex;align-items:center;gap:8px;margin:4px 0">'+badge(m.opp,22)+'<b style="font-size:15px">'+m.opp.n+'</b></div><div class="m">'+(m.home?'İç saha':'Deplasman')+' · güç '+Math.round(m.opp.pw)+' · '+wLeagueOf(m.opp)+'</div></div>';}
+function wLeagueOf(t){var r='';(S.W||[]).forEach(function(w){if(w.L.indexOf(t)>=0)r=w.n;});return r;}
+function euroDayView(){var e=S.euro,m=euroPrep();return '<div class="two"><div class="a" style="width:300px;flex:none">'+headC()+'<div class="c" style="margin:6px 0">Hafta içi Avrupa maçı günü.</div>'+euroCardMatch()+asstCard(m.opp,m.home)+'<button class="l full" data-act="europlay" style="margin-top:8px">Maça çık</button><button class="ch" data-act="eurosim" style="width:100%;margin-top:6px">Sonucu simüle et</button></div><div class="b">'+euroPanel()+'</div></div>';}
+function euroPanel(){var e=S.euro;if(!e)return '<div class="c"><b>Avrupa</b><div class="m" style="margin-top:4px">Bu sezon Avrupa kupalarında yoksun. Ligi ilk 4\'te bitirirsen gelecek sezon Avrupa\'dasın: 1. Şampiyonlar Ligi, 2. Şampiyonlar Ligi ön eleme, 3. Avrupa Ligi, 4. Konferans Ligi.</div></div>';
+var h='<div class="c"><div class="row"><b style="font-weight:600"><i class="ti ti-trophy"></i> '+ECN[e.comp]+'</b><span class="m">'+euroSum()+'</span></div>';
+if(e.st==='lp'||e.lpN)h+='<div class="m" style="margin:4px 0">Lig aşaması: '+e.lpN+'/8 maç · '+e.pts+' puan · ilk 8 (≈16 P) son 16\'ya, 9-24 (≈9 P) play-off\'a</div>';
+h+=e.res.map(function(m){var r=m.gs>m.gc||m.pen==='5-4'?'G':m.gs<m.gc||m.pen?'M':'B',c=r==='G'?GRN:r==='M'?RED:MU;return '<div class="rr"><span>'+badge(m.opp,13)+' '+EST[m.stage]+' · '+(m.home?'Ev':'Dep')+' · '+m.opp.n+'</span><b style="color:'+c+';font-weight:600">'+m.gs+'-'+m.gc+(m.pen?' (pen '+m.pen+')':'')+'</b></div>';}).join('');
+var nw=e.st==='out'||e.st==='won'?null:(e.st==='lp'?EWK.lp[e.lpN]:EWK[e.st]);if(nw)h+='<div class="m" style="margin-top:4px">Sıradaki Avrupa maçı: Hafta '+nw+' (hafta içi)</div>';
+return h+'<div class="m" style="margin-top:4px">Avrupa geliri: '+(S.money||0).toFixed(1)+' M€</div></div>';}
+function worldView(){if(!S.W)buildWorld();var w=S.W[S.wl||0],L=sortL(w.L),h='<div class="row" style="margin-bottom:6px"><div style="font-size:18px;font-weight:500">Avrupa</div><span class="m">Sezon '+S.season+' · diğer ligler kendi takvimlerinde simüle ediliyor</span></div>';
+h+='<div class="two" style="height:auto"><div class="b" style="flex:1">'+euroPanel()+'</div><div class="b" style="flex:1.2"><div class="tw" style="margin:0 0 6px;flex-wrap:wrap;display:flex;gap:4px">'+S.W.map(function(x,i){return '<button class="ch'+(i===(S.wl||0)?' sel':'')+'" data-act="wl" data-i="'+i+'">'+x.c+'</button>';}).join('')+'</div><div class="c"><div class="m" style="margin-bottom:4px">'+w.n+' · '+w.r+'/'+w.fx.length+'. hafta</div>';
+L.forEach(function(t,i){h+='<div class="tb" style="grid-template-columns:22px 1fr 30px 34px 34px;border-left:3px solid '+(i<2?'#4C8DFF':i<3?'#F2994A':i<4?GRN:'transparent')+'"><span>'+(i+1)+'</span><span style="text-align:left">'+badge(t,13)+' '+t.n+'</span><span>'+t.p+'</span><span>'+(t.gf-t.ga)+'</span><span style="font-weight:600">'+t.pts+'</span></div>';});
+return h+'</div></div></div>';}
+/* ---- sarmalayıcılar ---- */
+var _build=build;build=function(){_build();buildWorld();S.money=S.money||0;S.past=S.past||[];var ord=S.L[0].slice().sort(function(a,b){return b.pw-a.pw;}),pos=ord.indexOf(S.my)+1;initEuro(euroQualCode(pos,0));};
+var _playWeek=playWeek;playWeek=function(ms){_playWeek(ms);simWorld();if(S.euro)S.euro.done=false;};
+var _adv=adv;adv=function(){if(S.phase==='days'&&S.day===2&&euroWeekNow()){S.phase='euroday';rr();return;}_adv();};
+var _endSeason=endSeason;endSeason=function(){var wasLg=S.myLg;_endSeason();var me=S.my,q=euroQualCode(S.endPos,S.endLg),gr=S.endLg===0?grade(S.endPos,S.goalRank||10):(S.endPos<=3?'A':S.endPos<=8?'B':'C');
+(S.W||[]).forEach(function(w){while(w.r<w.fx.length){w.fx[w.r].forEach(function(p){var g=sc(p[0],p[1]);add(p[0],g[0],g[1]);add(p[1],g[1],g[0]);});w.r++;}});
+S.past=S.past||[];S.past.push({s:S.season,lg:S.endLg,pos:S.endPos,pts:me.pts,gf:me.gf,goal:S.goalTxt||'',gr:gr,eu:S.euro?euroSum():'',q:q});S.euroNext=q;mor(gr[0]==='A'?6:gr==='B'?2:gr==='C'?-2:-6,gr[0]==='A'?10:gr==='B'?3:gr==='C'?-4:-12);};
+var _newSeason=newSeason;newSeason=function(){_newSeason();(S.W||[]).forEach(function(w){w.L.forEach(function(t){t.p=t.w=t.d=t.l=t.gf=t.ga=t.pts=0;t.form=0;t.pw=clp(t.pw+Math.round((Math.random()-0.5)*4),68,90);});w.fx=rrFix(w.L);w.r=0;});initEuro(S.euroNext);S.euroNext=null;try{brd();}catch(e){}};
+var _endView=endView;endView=function(){return _endView().replace('<button class="l" data-act="new"',karneHTML()+'<button class="l" data-act="new"');};
+var _cal=cal;cal=function(){if(S.phase==='euroday')return euroDayView();if(S.phase==='report')return reportView('rep2post');if(S.phase==='ereport')return reportView('erep2days');return _cal();};
+var _render2=render;render=function(){if(S.tab===5){applyTheme();var t2=document.getElementById('t2');if(t2.parentNode===hb)moveT2(true);hb.innerHTML=worldView();return;}return _render2.apply(this,arguments);};
+var _newMatch=newMatch;newMatch=function(){if(S.cur){var mp=myPair;myPair=function(){return S.cur.home?[S.my,S.cur.opp]:[S.cur.opp,S.my];};try{_newMatch();}finally{myPair=mp;}}else _newMatch();st.gl=[];};
+var _ev=ev;ev=function(t,g){if(st&&t.indexOf('GOL!')===0){st.gl=st.gl||[];var isA=t.indexOf(tA.n+':')>=0;st.gl.push({a:isA,w:t.split(': ').slice(1).join(': '),m:st.min});}_ev(t,g);};
+var _leaveLive=leaveLive;leaveLive=function(done){if(S.cur){if(done){mkReport();euroRes(st.A.g,st.B.g);S.phase='ereport';}else S.phase='euroday';S.cur=null;S.kitSel=null;S.tab=0;document.querySelectorAll('[data-nav]').forEach(function(x){x.classList.toggle('on',x.dataset.nav==='0');});show('hub');render();return;}
+if(done)mkReport();_leaveLive(done);if(done){S.phase='report';render();}};
+hb.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+if(a==='europlay'){var m=euroPrep();S.cur={opp:m.opp,home:m.home,comp:S.euro.comp,stage:m.stage};startLive();}
+else if(a==='eurosim'){euroSim();S.phase='days';render();}
+else if(a==='rep2post'){S.phase='post';render();}
+else if(a==='erep2days'){S.phase='days';render();}
+else if(a==='wl'){S.wl=+b.dataset.i;render();}});
+/* yabancı kulüpler için ülkeye göre isim havuzu */
+var NMP={'İngiltere':[['Jack','Harry','James','Oliver','George','Tom','Ben','Callum','Declan','Mason','Jordan','Luke'],['Smith','Walker','Taylor','Wright','Green','Hughes','Ward','Turner','Hall','Clarke','Baker','Mitchell']],
+'İspanya':[['Pablo','Sergio','Álvaro','Javi','Dani','Marcos','Iker','Rodrigo','Hugo','Adrián','Mikel','Raúl'],['García','Martínez','López','Sánchez','Pérez','Gómez','Ruiz','Navarro','Torres','Díaz','Moreno','Romero']],
+'İtalya':[['Marco','Luca','Federico','Lorenzo','Matteo','Andrea','Nicolò','Alessandro','Davide','Simone','Giacomo','Riccardo'],['Rossi','Bianchi','Romano','Colombo','Ricci','Marino','Greco','Bruno','Gallo','Conti','Esposito','Mancini']],
+'Almanya':[['Jonas','Leon','Felix','Lukas','Niklas','Tim','Jan','Florian','Maximilian','Kai','Julian','Moritz'],['Müller','Schmidt','Schneider','Fischer','Weber','Wagner','Becker','Hoffmann','Koch','Richter','Klein','Wolf']],
+'Fransa':[['Lucas','Théo','Hugo','Mathis','Kylian','Antoine','Benjamin','Rayan','Enzo','Adrien','Jules','Maxence'],['Martin','Bernard','Dubois','Durand','Moreau','Laurent','Simon','Michel','Lefebvre','Leroy','Fournier','Girard']],
+'Portekiz':[['João','Diogo','Rúben','Gonçalo','Rafael','Tiago','Pedro','Bruno','André','Nuno','Vitinha','Francisco'],['Silva','Santos','Ferreira','Pereira','Costa','Oliveira','Rodrigues','Martins','Sousa','Gomes','Lopes','Carvalho']],
+'Hollanda':[['Daan','Sem','Luuk','Bram','Jesse','Thijs','Ruben','Stijn','Jurriën','Noa','Teun','Milan'],['de Jong','Jansen','de Vries','van Dijk','Bakker','Visser','Smit','Meijer','de Boer','Mulder','Bos','Vos']]};
+function cnOf(t){var r=null;(S.W||[]).forEach(function(w){if(w.L.indexOf(t)>=0)r=w.c;});return r;}
+var _sqOf=sqOf;sqOf=function(t){if(t.sq)return t.sq;var c=cnOf(t),P=c&&NMP[c];if(!P)return _sqOf(t);var f=FN2,l=LN2;FN2=P[0];LN2=P[1];try{return _sqOf(t);}finally{FN2=f;LN2=l;}};

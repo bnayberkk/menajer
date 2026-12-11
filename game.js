@@ -194,11 +194,11 @@ function cal(){if(S.phase==='end')return endView();if(S.phase==='kit')return kit
 if(S.phase==='press')return pressFull('');
 if(S.phase==='post'){var L=S.last,r=L.gs>L.gc?'Galibiyet':L.gs<L.gc?'Mağlubiyet':'Beraberlik';return pressFull(r+' · '+(L.home?S.my.n+' '+L.gs+'-'+L.gc+' '+L.opp.n:L.opp.n+' '+L.gc+'-'+L.gs+' '+S.my.n));}
 var left=headC()+pills()+'<div class="c">'+ACT[S.day]+'</div>'+(S.note?'<div class="c" style="margin-top:6px;border-left:3px solid '+AC+'">'+S.note+'</div>':'');
-if(S.phase==='matchday')left+=oppCard()+'<button class="l full" data-act="play">Formaları seç ve maça gir</button>';else left+='<button class="l full" data-act="skip" style="margin-top:10px">Maç gününe atla</button>';
+if(S.phase==='matchday'){var mp0=myPair(S.wk-1);left+=oppCard()+asstCard(mp0[0]===S.my?mp0[1]:mp0[0],mp0[0]===S.my);}if(S.phase==='matchday')left+='<button class="l full" data-act="play">Formaları seç ve maça gir</button>';else left+='<button class="l full" data-act="skip" style="margin-top:10px">Maç gününe atla</button>';
 return '<div class="two"><div class="a" style="width:300px;flex:none">'+left+'</div><div class="b">'+extras()+'</div></div>';}
 function table(){var L=sortL(S.L[S.myLg]),h='<div class="row"><div style="font-size:18px;font-weight:500">'+LGN[S.myLg]+'</div><span class="m">Sezon '+S.season+'</span></div><div class="tb m" style="margin-top:6px;border:0"><span>#</span><span>Takım</span><span>O</span><span>G</span><span>B</span><span>M</span><span>AV</span><span>P</span></div>';
-L.forEach(function(t,i){var z=S.myLg===0?i>=15:i<3,col=z?(S.myLg===0?RED:GRN):'transparent';h+='<div class="tb" style="'+(t.my?'background:#182244;border-radius:8px;':'')+'border-left:3px solid '+col+'"><span>'+(i+1)+'</span><span style="text-align:left;'+(t.my?'font-weight:500':'')+'">'+t.n+'</span><span>'+t.p+'</span><span>'+t.w+'</span><span>'+t.d+'</span><span>'+t.l+'</span><span>'+(t.gf-t.ga)+'</span><span style="font-weight:500">'+t.pts+'</span></div>';});
-return h+'<div class="m" style="margin:8px 0">'+(S.myLg===0?'Kırmızı: son 3 takım 1. Lig\'e düşer.':'Yeşil: ilk 3 takım Süper Lig\'e çıkar.')+'</div>';}
+L.forEach(function(t,i){var col=S.myLg===0?(i<2?'#4C8DFF':i===2?'#F2994A':i===3?GRN:i>=15?RED:'transparent'):(i<3?GRN:'transparent');h+='<div class="tb" style="'+(t.my?'background:#182244;border-radius:8px;':'')+'border-left:3px solid '+col+'"><span>'+(i+1)+'</span><span style="text-align:left;'+(t.my?'font-weight:500':'')+'">'+badge(t,14)+' '+t.n+'</span><span>'+t.p+'</span><span>'+t.w+'</span><span>'+t.d+'</span><span>'+t.l+'</span><span>'+(t.gf-t.ga)+'</span><span style="font-weight:500">'+t.pts+'</span></div>';});
+return h+'<div class="m" style="margin:8px 0">'+(S.myLg===0?'Mavi: Şampiyonlar Ligi (1. lig aşaması, 2. ön eleme) · Turuncu: Avrupa Ligi · Yeşil: Konferans Ligi · Kırmızı: son 3 takım 1. Lig\'e düşer.':'Yeşil: ilk 3 takım Süper Lig\'e çıkar.')+'</div>';}
 function fixView(){return '<div style="font-size:18px;font-weight:500;margin-bottom:6px">Fikstür</div>'+fixBlock(S.half);}
 function squadView(){var sq=sqOf(S.my).slice().sort(function(a,b){return SP.indexOf(a.p)-SP.indexOf(b.p)||b.r-a.r;}),tag=['Kadro: gerçek','Kadro: kısmen gerçek, * işaretliler otomatik','Kadro: otomatik üretildi'][S.my.real===2?0:S.my.real===1?1:2];
 var h='<div style="font-size:18px;font-weight:500">Kadro</div><div class="m" style="margin-bottom:6px">'+tag+'. Reytingler tahminidir. Kırmızı: sakat. Bit: bitiricilik, Sürme: top sürme, Kapma: top kapma.</div><div class="kd2 m" style="border:0"><span>#</span><span>Oyuncu</span><span>Ort</span><span>Pas</span><span>Hız</span><span>Bit</span><span>Sürme</span><span>Kapma</span><span>Özel yetenek</span></div>';
@@ -572,7 +572,7 @@ paint();show('s0');requestAnimationFrame(frame);
 
 /* ---- kayıt sistemi ---- */
 var SAVE_KEY='menajer_save_v1';
-function saveGame(){try{if(!S||!S.my||!S.L||!S.L.length)return;var teams=[],idx=new Map();S.L.forEach(function(lg){lg.forEach(function(t){idx.set(t,teams.length);teams.push(t);});});
+function saveGame(){try{if(!S||!S.my||!S.L||!S.L.length)return;var teams=[],idx=new Map();S.L.concat((S.W||[]).map(function(w){return w.L;})).forEach(function(lg){lg.forEach(function(t){idx.set(t,teams.length);teams.push(t);});});
 var rep=function(k,v){return(v&&typeof v==='object'&&idx.has(v))?{$t:idx.get(v)}:v;};
 localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,t:Date.now(),body:JSON.stringify({S:S,AV:AV,tac:tac,OPP:OPP},rep),teams:teams.map(function(t){return JSON.stringify(t);})}));}catch(e){}}
 function loadGame(){try{var raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;var o=JSON.parse(raw),teams=o.teams.map(function(t){return JSON.parse(t);});
