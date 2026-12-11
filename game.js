@@ -554,3 +554,17 @@ document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){
 document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){show('s'+b.dataset.back);};});
 document.getElementById('go').onclick=function(){S.tab=0;show('hub');render();clearInterval(tmr);tmr=setInterval(adv,900);};
 paint();show('s0');requestAnimationFrame(frame);
+
+/* ---- kayıt sistemi ---- */
+var SAVE_KEY='menajer_save_v1';
+function saveGame(){try{if(!S||!S.my||!S.L||!S.L.length)return;var teams=[],idx=new Map();S.L.forEach(function(lg){lg.forEach(function(t){idx.set(t,teams.length);teams.push(t);});});
+var rep=function(k,v){return(v&&typeof v==='object'&&idx.has(v))?{$t:idx.get(v)}:v;};
+localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,t:Date.now(),body:JSON.stringify({S:S,AV:AV,tac:tac,OPP:OPP},rep),teams:teams.map(function(t){return JSON.stringify(t);})}));}catch(e){}}
+function loadGame(){try{var raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;var o=JSON.parse(raw),teams=o.teams.map(function(t){return JSON.parse(t);});
+var d=JSON.parse(o.body,function(k,v){return(v&&typeof v==='object'&&v.$t!==undefined)?teams[v.$t]:v;});
+Object.keys(S).forEach(function(k){delete S[k];});Object.assign(S,d.S);Object.assign(AV,d.AV);Object.assign(tac,d.tac);Object.assign(OPP,d.OPP);S.tab=0;show('hub');render();return true;}catch(e){return false;}}
+function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
+(function(){var ct=document.getElementById('ct'),nc=document.getElementById('nc');if(hasSave())ct.style.display='';
+ct.onclick=function(){if(!loadGame()){ct.style.display='none';alert('Kayıt yüklenemedi.');}};
+nc.addEventListener('click',function(e){if(hasSave()&&!confirm('Mevcut kayıt silinecek. Yeni kariyer başlatılsın mı?')){e.stopImmediatePropagation();e.preventDefault();return;}if(hasSave()){try{localStorage.removeItem(SAVE_KEY);}catch(x){}ct.style.display='none';}},true);
+setInterval(function(){var mv=document.getElementById('mv');if(mv&&mv.classList.contains('on'))return;if(document.getElementById('hub').classList.contains('on'))saveGame();},3000);})();
