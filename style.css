@@ -12,19 +12,19 @@
 .row{display:flex;justify-content:space-between;align-items:center}
 .m{color:#9AA1AD;font-size:11.5px}
 .c{background:#17191E;border:1px solid #262A32;border-radius:12px;padding:8px 10px}
-.l{background:linear-gradient(135deg,#5B8DEF,#8B7CF6);color:#fff;border:0;border-radius:11px;height:34px;padding:0 16px;font-weight:500;font-size:13px;box-shadow:0 4px 12px rgba(91,141,239,.25)}
+.l{background:linear-gradient(135deg,#D4A23A,#C9782E);color:#fff;border:0;border-radius:11px;height:34px;padding:0 16px;font-weight:500;font-size:13px;box-shadow:0 4px 12px rgba(212,162,58,.25)}
 .l.full{width:100%}
 .l:disabled{opacity:.4;box-shadow:none}
 .g{background:#17191E;border:1px solid #262A32;color:#ECEEF2;border-radius:11px;min-height:34px;font-size:12.5px;width:100%;text-align:left;padding:6px 10px;line-height:1.3}
 .ch{height:28px;padding:0 10px;background:#17191E;border:1px solid #262A32;color:#ECEEF2;border-radius:14px;font-size:12px}
-.ch.sel{background:linear-gradient(135deg,#5B8DEF,#8B7CF6);border-color:transparent;color:#fff}
+.ch.sel{background:linear-gradient(135deg,#D4A23A,#C9782E);border-color:transparent;color:#fff}
 .ch:disabled{opacity:.45}
 .ib{height:30px;min-width:30px;padding:0 9px;background:rgba(14,15,18,.82);border:1px solid #2C3038;color:#ECEEF2;border-radius:9px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .sw{width:28px;height:28px;border-radius:50%;border:1px solid #2C3038;padding:0}
-.sw.sel{box-shadow:0 0 0 2px #0E0F12,0 0 0 4px #5B8DEF}
+.sw.sel{box-shadow:0 0 0 2px #0E0F12,0 0 0 4px #D4A23A}
 input[type=color]{width:28px;height:28px;padding:0;border:1px solid #2C3038;border-radius:50%;background:none}
 .bar{height:5px;border-radius:3px;background:#2A2D34;margin-top:3px}
-.bar b{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,#5B8DEF,#8B7CF6)}
+.bar b{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,#D4A23A,#C9782E)}
 .rr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #262A32;font-size:12px}
 .sr{display:grid;grid-template-columns:44px 1fr 44px;padding:4px 0;border-top:1px solid #262A32;font-size:12px;text-align:center}
 .sr b{font-weight:500}.sr span{color:#9AA1AD}
@@ -37,7 +37,7 @@ input[type=color]{width:28px;height:28px;padding:0;border:1px solid #2C3038;bord
 #nav button.on{color:#D7DBE2;background:#17191E}
 #nav i{display:block;font-size:19px}
 .k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.k .c{border:1.5px solid #262A32;cursor:pointer}.k .c.sel{border-color:#5B8DEF;background:#24272E}
+.k .c{border:1.5px solid #262A32;cursor:pointer}.k .c.sel{border-color:#D4A23A;background:#24272E}
 .tw{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 9px}
 #mv{padding:0}
 .hud{position:absolute;left:10px;top:8px;z-index:3;pointer-events:none}
@@ -47,7 +47,7 @@ input[type=color]{width:28px;height:28px;padding:0;border:1px solid #2C3038;bord
 .sg{min-width:20px;text-align:center;background:#fff;color:#0E0F12;border-radius:6px;font-weight:500;padding:1px 4px}
 .mn{color:#D7DBE2;font-weight:500;margin-left:3px}
 .tk{margin-top:4px;display:flex;flex-direction:column;gap:2px}
-.tk div{background:rgba(10,11,13,.88);border-left:3px solid #5B8DEF;border-radius:4px;padding:1px 6px;font-size:11px;max-width:300px}
+.tk div{background:rgba(10,11,13,.88);border-left:3px solid #D4A23A;border-radius:4px;padding:1px 6px;font-size:11px;max-width:300px}
 #tbar{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:5px;z-index:3}
 .ovc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:430px;z-index:8;background:#17191E;border:1px solid #2C3038;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #pn{position:absolute;inset:0;z-index:6;background:#0E0F12;display:none;flex-direction:column;padding:10px 16px;box-sizing:border-box}
@@ -68,7 +68,7 @@ html,body{margin:0;background:#000;height:100%;overflow:hidden}
 .pa button{background:#17191E;border:1px solid #4A4F59;border-radius:10px;padding:7px 9px;font-size:12px;text-align:left;color:#ECEEF2}
 .pa button.ch{text-align:center}
 
-#app{--ac:#5B8DEF;--ac2:#8FB0FF;--acd:#2E4E96;--glow:#5B8DEF66;--tint:#5B8DEF26;--ink:#fff;background:radial-gradient(circle at 100% 0%,var(--tint),transparent 55%),linear-gradient(180deg,#0E0F12,#111317)}
+#app{--ac:#D4A23A;--ac2:#8FB0FF;--acd:#2E4E96;--glow:#D4A23A66;--tint:#D4A23A26;--ink:#fff;background:radial-gradient(circle at 100% 0%,var(--tint),transparent 55%),linear-gradient(180deg,#0E0F12,#111317)}
 button{-webkit-tap-highlight-color:transparent}
 .l{background:linear-gradient(180deg,var(--ac2),var(--ac) 65%);color:var(--ink);border:1px solid #ffffff40;border-radius:12px;height:36px;font-weight:700;box-shadow:0 3px 0 var(--acd),0 8px 16px var(--glow),inset 0 1px 0 #ffffff59;transition:transform .08s,box-shadow .08s}
 .l:active{transform:translateY(3px);box-shadow:0 0 0 var(--acd),inset 0 1px 0 #ffffff40}
@@ -166,3 +166,11 @@ button{-webkit-tap-highlight-color:transparent}
 #achb{height:28px;font-size:11.5px}
 #rpp{display:none;position:absolute;right:120px;bottom:56px;z-index:12;font-size:12px;min-width:150px}
 .toastin{margin-top:8px;padding:6px 9px;border-radius:8px;background:#1F2228;border-left:3px solid var(--ac);font-size:12px}
+#ffov{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;text-align:center;width:360px;padding:14px;border-color:#E5484D}
+#lnov{display:none;position:absolute;inset:0;z-index:25;background:#0C0D10e6;align-items:center;justify-content:center}
+.lnbox{width:800px;padding:10px 12px}
+.lnt0{display:flex;flex-direction:column;align-items:center;margin-bottom:8px;gap:1px}.lnt0 b{font-size:14px}
+.lnt{flex:1;min-width:0}.lnh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.lnh b{font-size:13px}
+.lnr{display:flex;align-items:center;gap:6px;font-size:11px;padding:2px 0;border-top:1px solid #25282F;white-space:nowrap;overflow:hidden}
+.lnn{width:18px;height:18px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;flex:none}
+#pfov .lnbox{background:#15171B}
