@@ -75,7 +75,7 @@ h+='<div class="two" style="height:auto"><div class="b" style="flex:1">'+euroPan
 L.forEach(function(t,i){h+='<div class="tb" style="grid-template-columns:22px 1fr 30px 34px 34px;border-left:3px solid '+(i<2?'#4C8DFF':i<3?'#F2994A':i<4?GRN:'transparent')+'"><span>'+(i+1)+'</span><span style="text-align:left">'+badge(t,13)+' '+t.n+'</span><span>'+t.p+'</span><span>'+(t.gf-t.ga)+'</span><span style="font-weight:600">'+t.pts+'</span></div>';});
 return h+'</div></div></div>';}
 /* ---- sarmalayıcılar ---- */
-var _build=build;build=function(){_build();buildWorld();S.money=S.money||0;S.past=S.past||[];var ord=S.L[0].slice().sort(function(a,b){return b.pw-a.pw;}),pos=ord.indexOf(S.my)+1;initEuro(euroQualCode(pos,0));};
+var _build=build;build=function(){_build();buildWorld();S.past=S.past||[];var ord=S.L[0].slice().sort(function(a,b){return b.pw-a.pw;}),pos=ord.indexOf(S.my)+1;initEuro(euroQualCode(pos,0));};
 var _playWeek=playWeek;playWeek=function(ms){_playWeek(ms);simWorld();if(S.euro)S.euro.done=false;};
 var _adv=adv;adv=function(){if(S.phase==='days'&&S.day===2&&euroWeekNow()){S.phase='euroday';rr();return;}_adv();};
 var _endSeason=endSeason;endSeason=function(){var wasLg=S.myLg;_endSeason();var me=S.my,q=euroQualCode(S.endPos,S.endLg),gr=S.endLg===0?grade(S.endPos,S.goalRank||10):(S.endPos<=3?'A':S.endPos<=8?'B':'C');
@@ -104,4 +104,63 @@ var NMP={'İngiltere':[['Jack','Harry','James','Oliver','George','Tom','Ben','Ca
 'Portekiz':[['João','Diogo','Rúben','Gonçalo','Rafael','Tiago','Pedro','Bruno','André','Nuno','Vitinha','Francisco'],['Silva','Santos','Ferreira','Pereira','Costa','Oliveira','Rodrigues','Martins','Sousa','Gomes','Lopes','Carvalho']],
 'Hollanda':[['Daan','Sem','Luuk','Bram','Jesse','Thijs','Ruben','Stijn','Jurriën','Noa','Teun','Milan'],['de Jong','Jansen','de Vries','van Dijk','Bakker','Visser','Smit','Meijer','de Boer','Mulder','Bos','Vos']]};
 function cnOf(t){var r=null;(S.W||[]).forEach(function(w){if(w.L.indexOf(t)>=0)r=w.c;});return r;}
-var _sqOf=sqOf;sqOf=function(t){if(t.sq)return t.sq;var c=cnOf(t),P=c&&NMP[c];if(!P)return _sqOf(t);var f=FN2,l=LN2;FN2=P[0];LN2=P[1];try{return _sqOf(t);}finally{FN2=f;LN2=l;}};
+var _sqOf=sqOf;sqOf=function(t){if(t.sq)return t.sq;var c=cnOf(t),P=c&&NMP[c];if(!P)return _sqOf(t);var f=FN2,l=LN2,L;FN2=P[0];LN2=P[1];try{L=_sqOf(t);}finally{FN2=f;LN2=l;}var d=xiAvg(L)-t.pw;if(d>0)L.forEach(function(p){p.r=Math.round(p.r-d);});return L;};
+/* ---- performans: tribünleri bir kez resme çevir (donmaların ana kaynağı tribün yollarının her karede yeniden çizilmesiydi) ---- */
+function rasterEl(el,defs){if(!el||el.getAttribute('data-r'))return;if(el.querySelector('[id]'))return;var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 390" width="1688" height="780">'+defs+el.innerHTML+'</svg>',img=new Image();
+img.onload=function(){try{var c=document.createElement('canvas');c.width=1688;c.height=780;c.getContext('2d').drawImage(img,0,0);c.toBlob(function(b){if(!b)return;el.innerHTML='<image href="'+URL.createObjectURL(b)+'" x="0" y="0" width="844" height="390"/>';el.setAttribute('data-r','1');});}catch(e){}};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
+var _buildPitch=buildPitch;buildPitch=function(){_buildPitch();try{var d=document.querySelector('#pv defs'),defs=d?d.outerHTML:'';CRel.forEach(function(el){rasterEl(el,defs);});rasterEl(GAel,defs);}catch(e){}};
+/* ---- ilk 11 seçimi: sürükle-bırak / dokun-değiştir ---- */
+var _assignSlots=assignSlots;assignSlots=function(pool,list){if(!(S.xi&&list===S.listA&&pool===sqOf(S.my)))return _assignSlots(pool,list);
+var fixed=[],left=pool.filter(function(p){return !p.used&&!p.inj;});list.forEach(function(s,i){var nm=S.xi[i],k=-1;left.forEach(function(p,j){if(p.n===nm)k=j;});fixed.push(k>=0?left.splice(k,1)[0]:null);});
+var rest=_assignSlots(left,list),out=[];list.forEach(function(s,i){out.push(fixed[i]||rest[i]);});
+var seen={};out.forEach(function(p,i){if(seen[p.n]){var alt=left.filter(function(q){return !seen[q.n]&&out.indexOf(q)<0;})[0];if(alt)out[i]=alt;}seen[out[i].n]=1;});return out;};
+var benchSel=-1;
+function benchHTML(){var live=document.getElementById('mv').classList.contains('on'),el=document.getElementById('bench');if(!el)return;if(live){el.style.display='none';return;}el.style.display='';
+var bn=sqOf(S.my).filter(function(p){return lineA.indexOf(p)<0;}).sort(function(a,b){return SP.indexOf(a.p)-SP.indexOf(b.p)||b.r-a.r;});
+var h='<div class="m" style="margin-bottom:4px">Yedekler · sürükle ya da dokun</div>'+bn.map(function(p,i){return '<div class="bch'+(benchSel===i?' sel':'')+'" data-bi="'+i+'"><b>'+(p.fp||p.p)+'</b><span style="flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis'+(p.inj?';color:'+RED:'')+'">'+p.n+'</span><span class="m">'+p.r+'</span></div>';}).join('');
+if(benchSel>=0&&bn[benchSel])h='<div class="c" style="margin-bottom:6px;font-size:11px">'+bn[benchSel].n+' kimin yerine?<div style="margin-top:4px">'+lineA.map(function(p,i){return '<div class="bch" data-sw="'+i+'"><b>'+slotFp(listA[i])+'</b><span style="flex:1">'+p.n+'</span><span class="m">'+p.r+'</span></div>';}).join('')+'</div><button class="ch" data-bx="1" style="width:100%">Vazgeç</button></div>'+h;
+el.innerHTML=h;el._bn=bn;}
+function swapIn(p,i){S.xi=lineA.map(function(q){return q.n;});S.xi[i]=p.n;benchSel=-1;sqOf(S.my).forEach(function(x){x.used=false;});lineA=assignSlots(sqOf(S.my),listA);drawBoard();benchHTML();}
+(function(){var el=document.getElementById('bench'),dg=document.createElement('div');dg.id='dg';document.body.appendChild(dg);var drag=null;
+el.addEventListener('click',function(e){var a=e.target.closest('[data-sw]'),b=e.target.closest('[data-bi]'),x=e.target.closest('[data-bx]');if(a){swapIn(el._bn[benchSel],+a.dataset.sw);return;}if(x){benchSel=-1;benchHTML();return;}if(b&&!drag){benchSel=+b.dataset.bi;benchHTML();}});
+el.addEventListener('pointerdown',function(e){var b=e.target.closest('[data-bi]');if(!b)return;drag={p:el._bn[+b.dataset.bi],x:e.clientX,y:e.clientY,on:false};});
+window.addEventListener('pointermove',function(e){if(!drag)return;if(!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.on=true;dg.textContent=drag.p.n;dg.style.display='block';}if(drag.on){dg.style.left=(e.clientX+8)+'px';dg.style.top=(e.clientY-10)+'px';}});
+window.addEventListener('pointerup',function(e){if(!drag)return;var d=drag;drag=null;dg.style.display='none';if(!d.on)return;var r=bd.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+var pt=ptr(e),ph3=ph2?'out':'in',best=-1,bdis=1e9;listA.forEach(function(s,i){var c=cxy(s[ph3].c,s[ph3].r),dd=Math.hypot(c[0]-pt.x,c[1]-pt.y);if(dd<bdis){bdis=dd;best=i;}});if(best>=0&&bdis<60)swapIn(d.p,best);});})();
+var _drawBoard=drawBoard;drawBoard=function(){_drawBoard();try{benchHTML();}catch(e){}};
+/* ---- transfer ---- */
+function age(p){if(p.age==null)p.age=18+(Math.abs(hash(p.n))%16);return p.age;}
+function pval(p){var a=age(p),m=a<=23?1.4:a<=28?1:a<=31?0.7:0.4;return Math.max(0.1,Math.round(0.4*Math.exp(0.165*(p.r-60))*m*10)/10);}
+function budgetFor(t){return Math.round(0.5*Math.exp(0.155*(t.pw-55))*10)/10;}
+function twOpen(){return S.wk<=4?'Yaz':(S.wk>=18&&S.wk<=20)?'Kış':null;}
+function twId(){return S.season+(S.wk<=4?'y':'k');}
+function clubs(){return S.L[0].concat(wTeams()).filter(function(t){return t!==S.my;});}
+function topSet(t){var s={};sqOf(t).slice().sort(function(a,b){return b.r-a.r;}).slice(0,11).forEach(function(p){s[p.n]=1;});return s;}
+function ask(p,t,ts){var id=twId();if(p.askId!==id){p.askId=id;p.ask=Math.round(pval(p)*(ts[p.n]?1.3:1)*(0.95+((hash(p.n+id)%15)/100))*10)/10;}return p.ask;}
+function moveP(p,from,to){var a=sqOf(from),i=a.indexOf(p);if(i>=0)a.splice(i,1);var b=sqOf(to),nums={};b.forEach(function(x){nums[x.num]=1;});if(nums[p.num]){var k=2;while(nums[k])k++;p.num=k;}p.gl=0;p.used=false;b.push(p);from.pw=xiAvg(a);to.pw=xiAvg(b);}
+function tnews(t){S.tn=S.tn||[];S.tn.unshift('Hf '+S.wk+' · '+t);if(S.tn.length>12)S.tn.pop();}
+var MK=[];
+function market(){var f=S.tf||'all',rows=[];clubs().forEach(function(t){var ts=topSet(t);sqOf(t).forEach(function(p){if(f!=='all'&&p.p!==f)return;rows.push({p:p,t:t,a:ask(p,t,ts)});});});
+rows.sort(function(a,b){return b.p.r-a.p.r;});if(S.tcheap)rows=rows.filter(function(r){return r.a<=S.money;});MK=rows.slice(0,45);return MK;}
+function aiTransfer(){var C=clubs(),buyer=C[Math.floor(Math.random()*C.length)],seller=C[Math.floor(Math.random()*C.length)];if(buyer===seller||sqOf(seller).length<=19)return;
+var cand=sqOf(seller).filter(function(p){return p.r>=buyer.pw-6&&p.r<=buyer.pw+4&&p.p!=='K';});if(!cand.length)return;var p=cand[Math.floor(Math.random()*cand.length)],pr=pval(p);moveP(p,seller,buyer);tnews(p.n+': '+seller.n+' → '+buyer.n+' ('+pr+' M€)');}
+var _adv2=adv;adv=function(){var was=S.phase==='days'?S.day:-1;_adv2();if(was>=0&&S.day!==was&&twOpen()){if(Math.random()<0.7)aiTransfer();if(Math.random()<0.4)aiTransfer();}};
+function transferView(){if(S.money==null||S.money<0&&!S.mset){}if(!S.mset){S.money=(S.money||0)+budgetFor(S.my);S.mset=1;}var tw=twOpen(),mk=market(),my=sqOf(S.my).slice().sort(function(a,b){return SP.indexOf(a.p)-SP.indexOf(b.p)||b.r-a.r;});
+var h='<div class="row" style="margin-bottom:6px"><div style="font-size:18px;font-weight:500">Transfer</div><span class="m">'+(tw?'<b style="color:'+GRN+'">'+tw+' transfer dönemi açık</b> · Hafta '+(tw==='Yaz'?'1-4':'18-20'):'Transfer dönemi kapalı · kadrolar kilitli · sıradaki: '+(S.wk<18?'Kış (Hf 18-20)':'Yaz (sezon başı)'))+'</span></div>';
+h+='<div class="two" style="height:auto;align-items:flex-start"><div class="b" style="flex:1.6"><div class="c"><div class="tw" style="display:flex;gap:4px;flex-wrap:wrap;margin:0 0 4px">'+[['all','Tümü'],['K','Kaleci'],['D','Defans'],['O','Orta saha'],['F','Forvet']].map(function(x){return '<button class="ch'+((S.tf||'all')===x[0]?' sel':'')+'" data-act="tf" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('')+'<button class="ch'+(S.tcheap?' sel':'')+'" data-act="tch">Bütçeme uygun</button></div>';
+h+='<div class="mk m" style="border:0"><span>Mvk</span><span>Oyuncu · kulüp</span><span>Güç</span><span>Yaş</span><span>Fiyat</span><span></span></div>'+mk.map(function(r,i){return '<div class="mk"><span class="m">'+(r.p.fp||r.p.p)+'</span><span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">'+r.p.n+' <span class="m">'+badge(r.t,11)+' '+r.t.n+'</span></span><b style="font-weight:600">'+r.p.r+'</b><span>'+age(r.p)+'</span><span>'+r.a+' M€</span><span>'+(tw?'<button class="l" data-act="tbuy" data-i="'+i+'"'+(r.a>S.money?' disabled':'')+'>Al</button> <button class="ch" data-act="tneg" data-i="'+i+'"'+(r.p.negId===twId()?' disabled':'')+'>Pazarlık</button>':'')+'</span></div>';}).join('')+'</div></div>';
+h+='<div class="b" style="flex:1"><div class="c"><div class="row"><b style="font-weight:600">Bütçe</b><b style="font-size:18px;color:var(--ac2)">'+S.money.toFixed(1)+' M€</b></div><div class="m">Avrupa gelirleri ve satışlar bütçeye eklenir. Kadro '+my.length+' oyuncu (en az 18, en fazla 30).</div>'+(S.tmsg?'<div style="margin-top:6px;color:var(--ac2)">'+S.tmsg+'</div>':'')+'</div>';
+if(S.offers&&S.offers.list)h+='<div class="c" style="margin-top:6px"><b style="font-weight:600">'+S.offers.p.n+' için teklifler</b>'+S.offers.list.map(function(o,k){return '<div class="rr"><span>'+badge(o.t,12)+' '+o.t.n+'</span><span>'+o.pr+' M€ <button class="l" style="height:24px;padding:0 8px" data-act="tacc" data-i="'+k+'">Kabul</button></span></div>';}).join('')+'<button class="ch" data-act="trej" style="width:100%;margin-top:4px">Hepsini reddet</button></div>';
+h+='<div class="c" style="margin-top:6px"><b style="font-weight:600">Kadrom</b>'+my.map(function(p,i){return '<div class="rr"><span>'+(p.fp||p.p)+' · '+p.n+' <span class="m">'+p.r+' · '+age(p)+' y · '+pval(p)+' M€</span></span>'+(tw?'<button class="ch" style="height:22px;padding:0 7px;font-size:10.5px" data-act="tsell" data-n="'+encodeURIComponent(p.n)+'">Sat</button>':'')+'</div>';}).join('')+'</div>';
+h+='<div class="c" style="margin-top:6px"><b style="font-weight:600">Transfer haberleri</b>'+((S.tn||[]).map(function(x){return '<div class="rr" style="font-size:11px;display:block">'+x+'</div>';}).join('')||'<div class="m">Henüz transfer yok.</div>')+'</div></div></div>';return h;}
+var _render3=render;render=function(){if(S.tab===6){applyTheme();var t2=document.getElementById('t2');if(t2.parentNode===hb)moveT2(true);hb.innerHTML=transferView();return;}return _render3.apply(this,arguments);};
+hb.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||S.tab!==6)return;var a=b.dataset.act,tw=twOpen();S.tmsg='';
+if(a==='tf'){S.tf=b.dataset.v;}else if(a==='tch'){S.tcheap=!S.tcheap;}
+else if(a==='tbuy'&&tw){var r=MK[+b.dataset.i];if(r&&r.a<=S.money&&sqOf(S.my).length<30){S.money=Math.round((S.money-r.a)*10)/10;moveP(r.p,r.t,S.my);tnews(r.p.n+': '+r.t.n+' → '+S.my.n+' ('+r.a+' M€)');S.tmsg=r.p.n+' kadromuza katıldı.';mor(2,0);}else S.tmsg='Bütçe ya da kadro sınırı yetmiyor.';}
+else if(a==='tneg'&&tw){var q=MK[+b.dataset.i];if(q){q.p.negId=twId();if(Math.random()<0.5){q.p.ask=Math.round(q.p.ask*0.88*10)/10;S.tmsg=q.t.n+' fiyatı '+q.p.ask+' M€\'ya indirdi.';}else S.tmsg=q.t.n+' pazarlığa kapalı, fiyat sabit.';}}
+else if(a==='tsell'&&tw){var nm=decodeURIComponent(b.dataset.n),p=sqOf(S.my).filter(function(x){return x.n===nm;})[0];if(p){if(sqOf(S.my).length<=18){S.tmsg='Kadro 18 oyuncunun altına düşemez.';}else{var C=clubs().filter(function(t){return t.pw>=p.r-8;}),o=[];for(var k=0;k<3&&C.length;k++){var t=C.splice(Math.floor(Math.random()*C.length),1)[0];o.push({t:t,pr:Math.round(pval(p)*(0.8+Math.random()*0.35)*10)/10});}o.sort(function(x,y){return y.pr-x.pr;});S.offers=o.length?{p:p,list:o}:null;if(!o.length)S.tmsg='Bu oyuncuya teklif gelmedi.';}}}
+else if(a==='tacc'&&S.offers){var of=S.offers.list[+b.dataset.i],pl=S.offers.p;S.money=Math.round((S.money+of.pr)*10)/10;moveP(pl,S.my,of.t);tnews(pl.n+': '+S.my.n+' → '+of.t.n+' ('+of.pr+' M€)');S.tmsg=pl.n+' satıldı.';S.offers=null;}
+else if(a==='trej'){S.offers=null;}
+else return;render();});
+var _newSeason2=newSeason;newSeason=function(){_newSeason2();S.L.concat(wTeams().length?[wTeams()]:[]).forEach(function(L){L.forEach(function(t){if(t.sq)t.sq.forEach(function(p){age(p);p.age++;});});});S.offers=null;S.money=Math.round(((S.money||0)+budgetFor(S.my)*0.6)*10)/10;};
+var _build2=build;build=function(){_build2();S.money=budgetFor(S.my);S.mset=1;S.xi=null;};
